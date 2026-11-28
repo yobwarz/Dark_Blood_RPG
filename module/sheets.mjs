@@ -1,3 +1,4 @@
+import { abrirImagensAtor } from "./imagens-ator.mjs";
 import { GaleriaIcones } from "./icones-ui.mjs";
 import { enriquecerTexto, editarTexto, salvarTexto, cancelarTexto } from "./texto-rico.mjs";
 import { abrirMenu } from "./menus.mjs";
@@ -279,13 +280,9 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     this.render();
   }
 
-  static trocarImagem() {
-    const FP = foundry.applications.apps.FilePicker.implementation;
-    new FP({
-      type: "image",
-      current: this.actor.img,
-      callback: (path) => this.actor.update({ img: path })
-    }).render(true);
+  static async trocarImagem() {
+    try { return await abrirImagensAtor(this.actor); }
+    catch (erro) { ui.notifications.warn(erro.message); }
   }
 
   /** Clique em um marcador: define o valor; clicar no valor atual remove 1. */

@@ -1,15 +1,19 @@
 {
   "id": "sangue-escuro",
   "title": "Sangue Escuro RPG",
-  "description": "Sistema Sangue Escuro RPG, DRS 1.2 consolidado de 13/11/2026, com API de extensões 1.4 e regras de sobrevivência.",
-  "version": "0.8.8",
+  "description": "Sistema Sangue Escuro RPG, DRS 1.2 consolidado de 13/11/2026, com API de extensões 1.5 e regras de sobrevivência.",
+  "version": "0.8.16",
   "compatibility": {
     "minimum": "13",
     "verified": "13"
   },
   "authors": [
     {
-      "name": "Sangue Escuro"
+      "name": "Yob Warz",
+      "url": "https://github.com/yobwarz",
+      "email": "torredomagoy1@gmail.com",
+      "patreon": "https://www.patreon.com/c/EntrePlanos",
+      "discord": "yobwarz#2320"
     }
   ],
   "esmodules": [
@@ -17,7 +21,9 @@
   ],
   "styles": [
     "styles/sangue-escuro.css",
-    "styles/ficha-alternativa-1.css"
+    "styles/ficha-alternativa-1.css",
+    "styles/extensoes-tema.css",
+    "styles/imagens-ator.css"
   ],
   "languages": [
     {
@@ -52,7 +58,11 @@
       "caption": "Sangue Escuro RPG — Dark Blood RPG"
     }
   ],
+  "license": "https://github.com/yobwarz/Dark_Blood_RPG/blob/main/LICENSE",
+  "readme": "https://github.com/yobwarz/Dark_Blood_RPG/blob/main/README.md",
+  "bugs": "https://github.com/yobwarz/Dark_Blood_RPG/issues",
+  "changelog": "https://github.com/yobwarz/Dark_Blood_RPG/releases",
   "url": "https://github.com/yobwarz/Dark_Blood_RPG",
   "manifest": "https://raw.githubusercontent.com/yobwarz/Dark_Blood_RPG/main/system.json",
-  "download": "https://raw.githubusercontent.com/yobwarz/Dark_Blood_RPG/v0.8.8/dist/sangue-escuro.zip"
+  "download": "https://raw.githubusercontent.com/yobwarz/Dark_Blood_RPG/v0.8.16/dist/sangue-escuro.zip"
 }

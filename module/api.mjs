@@ -51,8 +51,8 @@ export function distribuirColunas(grupos, colunas = 3) {
 export class SEApi {
   constructor() {
     this.versao = 1;
-    this.revisao = "1.4";
-    this.capacidades = Object.freeze({ selecaoCompendios: true, exclusividadeCenarios: true, infeccaoZumbiConfiguravel: true, criacaoItensPersonalizada: true, drsConsolidado: "1.2-2026-11-13", penalidadesPorGrupo: true, danoComZeroPV: true, contextoDeReacao: true, controleDeAtaquePorModulo: true });
+    this.revisao = "1.5";
+    this.capacidades = Object.freeze({ selecaoCompendios: true, exclusividadeCenarios: true, infeccaoZumbiConfiguravel: true, criacaoItensPersonalizada: true, drsConsolidado: "1.2-2026-11-13", penalidadesPorGrupo: true, danoComZeroPV: true, contextoDeReacao: true, controleDeAtaquePorModulo: true, delegacaoDeMorte: true, contextoDeSaude: true });
     this._cenarios = new Map([["base", { id: "base", nome: "Sangue Escuro (regras base)", descricao: "", modulo: null }]]);
     this._regras = {};
     this._paginas = [];

@@ -1,3 +1,5 @@
+import { registrarImagensAtor } from "./module/imagens-ator.mjs";
+import { registrarIdentidadeVisual } from "./module/identidade-visual.mjs";
 import * as regrasDRS from "./module/drs-regras.mjs";
 import {registrarDRS,migrarDRS} from "./module/drs-runtime.mjs";
 import {registrarInterfaceDRS} from "./module/drs-ui.mjs";
@@ -15,6 +17,8 @@ import { registrarGatilhos } from "./module/gatilhos.mjs";
 import { ImportarMenu, oferecerImportacao, importarConteudo } from "./module/importer.mjs";
 
 Hooks.once("init", () => {
+  registrarIdentidadeVisual();
+  registrarImagensAtor();
   console.log("Sangue Escuro | Inicializando o sistema");
   CONFIG.SE = SE;
 

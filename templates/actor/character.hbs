@@ -4,10 +4,10 @@
 
   {{#if (eq aba "ficha")}}
   {{!-- ============ ORNAMENTO + MARCA ============ --}}
-  <div class="se-ornamento-topo" aria-hidden="true">
-    <span class="fio"></span><i></i><i class="grande"></i><i></i><span class="fio"></span>
+  <div class="se-ornamento-topo se-ornamento-simples" aria-hidden="true">
+    <span class="fio"></span>
     <em>Ficha do Sobrevivente</em>
-    <span class="fio"></span><i></i><i class="grande"></i><i></i><span class="fio"></span>
+    <span class="fio"></span>
   </div>
 
   <div class="se-marca">
@@ -18,7 +18,7 @@
   {{!-- ============ IDENTIDADE + RODA ============ --}}
   <section class="se-palco">
     <div class="se-identidade-bloco">
-      <button type="button" class="se-retrato" data-action="trocarImagem" aria-label="Trocar retrato">
+      <button type="button" class="se-retrato" data-action="trocarImagem" aria-label="Retrato e imagem do token">
         <img src="{{actor.img}}" alt="{{actor.name}}">
       </button>
       <div class="se-pilulas">
@@ -41,14 +41,8 @@
         <image class="se-roda-simbolo" href="systems/sangue-escuro/assets/simbolos/risco-biologico.png" x="41" y="62" width="118" height="84" preserveAspectRatio="xMidYMid meet"/>
         {{else}}
         <text class="arco"><textPath href="#se-arco-{{actor.id}}" startOffset="50%" text-anchor="middle">A T R I B U T O S</textPath></text>
-        <g class="gota">
-          <path d="M100 88 C100 88 82 110 82 124 a18 18 0 0 0 36 0 C118 110 100 88 100 88Z"/>
-          <path d="M100 100 L100 138 M90 120 L100 129 L110 120" class="veio"/>
-        </g>
+        <image class="se-roda-simbolo" href="systems/sangue-escuro/assets/simbolos/risco-biologico.png" x="52" y="66" width="96" height="68" preserveAspectRatio="xMidYMid meet"/>
         {{/if}}
-        <g class="raios">
-          <path d="M44 150 L100 132 L156 150 L100 168 Z"/><path d="M60 156 L100 144 L140 156"/><path d="M76 160 L100 152 L124 160"/>
-        </g>
       </svg>
       {{#each roda}}
       <div class="se-no lado-{{lado}}" style="left: {{x}}%; top: {{y}}%;">
@@ -202,7 +196,7 @@
 
   {{!-- ============ BARRA COMPACTA (subpáginas) ============ --}}
   <header class="se-barra-compacta">
-    <button type="button" class="se-retrato pequeno" data-action="trocarImagem" aria-label="Trocar retrato"><img src="{{actor.img}}" alt=""></button>
+    <button type="button" class="se-retrato pequeno" data-action="trocarImagem" aria-label="Retrato e imagem do token"><img src="{{actor.img}}" alt=""></button>
     <div class="se-barra-nome">
       <strong>{{actor.name}}</strong>
       <span>{{system.biografia.perfil}}</span>

@@ -116,6 +116,7 @@
   display: flex; align-items: center; gap: 6px; color: var(--se-detalhe);
 }
 .sangue-escuro .se-ornamento-topo { margin-top: 2px; }
+.sangue-escuro .se-ornamento-topo.se-ornamento-simples { min-height: 20px; }
 .sangue-escuro .se-ornamento-topo em {
   font-style: normal; font-family: var(--se-fonte-titulo); font-size: 0.68rem; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--se-texto); white-space: nowrap; padding: 0 8px;
@@ -186,9 +187,6 @@
 .sangue-escuro .se-roda-arte .anel { fill: none; stroke: var(--se-detalhe); stroke-width: 1; opacity: 0.85; }
 .sangue-escuro .se-roda-arte .anel.fino { opacity: 0.35; }
 .sangue-escuro .se-roda-arte .arco { fill: var(--se-detalhe); font-family: var(--se-fonte-titulo); font-size: 10px; }
-.sangue-escuro .se-roda-arte .gota path:first-child { fill: var(--se-destaque); stroke: var(--se-detalhe); stroke-width: 1.2; }
-.sangue-escuro .se-roda-arte .gota .veio { fill: none; stroke: var(--se-detalhe); stroke-width: 1; opacity: 0.8; }
-.sangue-escuro .se-roda-arte .raios path { fill: color-mix(in srgb, var(--se-detalhe) 30%, transparent); stroke: var(--se-detalhe); stroke-width: 0.8; }
 
 .sangue-escuro .se-no { position: absolute; transform: translate(-50%, -50%); }
 .sangue-escuro .se-no-circulo {
@@ -667,3 +665,6 @@ img[src*="modules/sangue-escuro-fear-and-hunger/assets/icones/"] { background-co
 .se-config .se-config-corpo{max-height:calc(100dvh - 110px);overflow:auto}
 .se-config .se-cores{flex-shrink:0}
 .se-config .se-config-rodape{position:sticky;bottom:-14px;background:var(--se-painel);padding:8px 0;margin-bottom:-6px}
+
+/* Emblema da pausa: mantém as dimensões e a legenda nativas. */
+#pause img.se-simbolo-pausa { object-fit: contain; }

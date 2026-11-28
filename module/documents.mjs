@@ -223,6 +223,9 @@ export class SEActor extends Actor {
 
   /** Teste de Resistência à Morte: 1d20 sem modificadores. */
   async rolarMorte() {
+    const controle = {gerenciado:false, promessa:null};
+    Hooks.callAll("sangueEscuro.preRolagemMorte", this, controle);
+    if (controle.gerenciado) return await controle.promessa;
     if (this.system.pv.value > 0 || this.getFlag("sangue-escuro","morto") || this.getFlag("sangue-escuro","estavel") || this.system.morte.sucessos >= 3)
       return ui.notifications.warn("Não há Teste de Resistência à Morte pendente.");
     const roll = await new Roll("1d20").evaluate();

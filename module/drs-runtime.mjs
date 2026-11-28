@@ -11,11 +11,14 @@ export async function cartao(a,titulo,texto){return ChatMessage.create({speaker:
 export async function receberDano(a,dano,{critico=false,causa='dano',...opcoes}={}){
  exigirDono(a);
  return serialAtor(a,async()=>{
-  const s=a.system,r=consequenciasDano({pv:s.pv.value,max:s.pv.max,fracassos:s.morte?.fracassos??0,dano:Number(dano),critico});
-  const update={'system.pv.value':r.pv};
+  const contexto={dano:Number(dano),atualizacao:{},opcoes:{}};
+  if(!Number.isFinite(contexto.dano)||contexto.dano<0)throw Error('Dano inválido.');
+  Hooks.callAll('sangueEscuro.preReceberDano',a,contexto);
+  const s=a.system,r=consequenciasDano({pv:s.pv.value,max:s.pv.max,fracassos:s.morte?.fracassos??0,dano:contexto.dano,critico});
+  const update={...contexto.atualizacao,'system.pv.value':r.pv};
   if(a.type==='character'&&r.perdeuEstabilidade){Object.assign(update,{'system.morte.fracassos':r.fracassos,'system.morte.sucessos':0,[`flags.${ID}.estavel`]:false});}
   if(a.type==='character'&&r.morreu)update[`flags.${ID}.morto`]=true;
-  await a.update(update,{...opcoes,seDanoDRS:true});
+  await a.update(update,{...opcoes,...contexto.opcoes,seDanoDRS:true});
   if(a.type==='character'&&r.morreu)Hooks.callAll('sangueEscuro.morreu',a,{causa,critico,dano});
   return r;
  });
@@ -33,6 +36,7 @@ export async function iniciarTurnoDRS(a){
 }
 function mudanca(changes,path){return changes[path]??foundry.utils.getProperty(changes,path);}
 export function prepararAtualizacaoDRS(a,changes,options={}){
+ Hooks.callAll('sangueEscuro.preSaude',a,changes,options);
  if(!a.system.condicoes)return;
  const set=(k,v)=>{changes[k]=v;};
  for(const c of ['atordoado','eletrificado']){
@@ -104,11 +108,12 @@ export async function resolverCritico(a){
  if(tempo()<due)throw Error('O próximo intervalo de dez minutos ainda não terminou.');
  const roll=await new Roll('1d4').evaluate();
  // O serviço já está na fila deste ator; aplicação interna evita enfileiramento recursivo.
- const r=consequenciasDano({pv:a.system.pv.value,max:a.system.pv.max,fracassos:a.system.morte.fracassos,dano:roll.total});
- const u={'system.pv.value':r.pv,[`flags.${ID}.proximoCritico`]:due+600};
+ const contexto={dano:roll.total,atualizacao:{},opcoes:{}};Hooks.callAll('sangueEscuro.preReceberDano',a,contexto);
+ const r=consequenciasDano({pv:a.system.pv.value,max:a.system.pv.max,fracassos:a.system.morte.fracassos,dano:contexto.dano});
+ const u={...contexto.atualizacao,'system.pv.value':r.pv,[`flags.${ID}.proximoCritico`]:due+600};
  if(r.perdeuEstabilidade)Object.assign(u,{'system.morte.fracassos':r.fracassos,'system.morte.sucessos':0,[`flags.${ID}.estavel`]:false});
  if(r.morreu)u[`flags.${ID}.morto`]=true;
- await a.update(u,{seDanoDRS:true});
+ await a.update(u,{...contexto.opcoes,seDanoDRS:true});
  await roll.toMessage({speaker:ChatMessage.getSpeaker({actor:a}),flavor:'<div class="se-flavor"><h3>Ferimento Crítico</h3><p>Dano periódico, ignora Proteção.</p></div>'});
  if(r.morreu)Hooks.callAll('sangueEscuro.morreu',a,{causa:'ferimento'});
  });

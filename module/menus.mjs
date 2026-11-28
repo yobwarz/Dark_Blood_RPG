@@ -67,8 +67,8 @@ async function menuPV(actor) {
     const final = Math.max(0, bruto - (f.pr ? s.pr : 0));
     const pr = s.pr;
     const max = s.pv.max;
-    const novo = Math.max(0, s.pv.value - final);
-    await actor.receberDano(final,{causa:"dano manual"});
+    const resultado = await actor.receberDano(final,{causa:"dano manual"});
+    const novo = resultado.pv;
     return falar(actor, "Dano sofrido",
       `<p>${actor.name} sofre <strong>${final}</strong> de dano${f.pr ? ` (${bruto} − PR ${pr})` : ""}. PV: ${novo}/${max}.</p>`);
   }

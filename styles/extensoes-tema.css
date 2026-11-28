@@ -1,0 +1,73 @@
+/* Painéis embutidos herdam a paleta efetiva da ficha (incluindo Alternativa 1).
+   O escopo .ficha .se-extensao mantém as janelas independentes e o chat intactos. */
+.sangue-escuro.ficha .se-extensao {
+  --se-ext-superficie: color-mix(in srgb, var(--se-painel) 92%, var(--se-detalhe));
+  --se-ext-borda: color-mix(in srgb, var(--se-detalhe) 45%, var(--se-painel));
+  --se-ext-campo: color-mix(in srgb, var(--se-fundo) 85%, var(--se-painel));
+  --se-ext-botao: color-mix(in srgb, var(--se-painel) 85%, var(--se-detalhe));
+  --l4d-panel: var(--se-ext-superficie);
+  --l4d-line: var(--se-ext-borda);
+  --l4d-text: var(--se-texto);
+  --l4d-muted: var(--se-texto-fraco);
+  --l4d-accent: var(--se-detalhe);
+  color: var(--se-texto);
+}
+.sangue-escuro.ficha .se-extensao :is(.x64-controle, .tlou-controle, .metro-controle, .l4d-controle, .ds-painel, .log-painel, .bsa-fabricacao) {
+  --x64-borda: var(--se-ext-borda);
+  --x64-acento: var(--se-detalhe);
+  --x64-suave: var(--se-texto-fraco);
+  color: var(--se-texto);
+}
+/* Só superfícies de interface, sem recolorir imagens, ícones ou indicadores de estado. */
+.sangue-escuro.ficha .se-extensao :is(
+  section, article, fieldset, .se-painel, .l4d-card, .metro-card, .metro-stats,
+  .tlou-painel, .tlou-item, .tlou-indicadores, .tlou-vazio,
+  .x64-equipamento, .x64-indicadores, .x64-vazio, .x64-resumo,
+  .log-card, .log-deposito, .log-disclosure, .log-facility, .log-nota,
+  .log-overview, .log-return, .log-check, .log-empty, .beavers-crafting
+) {
+  background: var(--se-ext-superficie);
+  border-color: var(--se-ext-borda);
+  color: var(--se-texto);
+  box-shadow: none;
+}
+.sangue-escuro.ficha .se-extensao :is(p, label, td, th, strong, b) {
+  color: var(--se-texto);
+}
+.sangue-escuro.ficha .se-extensao :is(h2, h3, h4, h5, summary) {
+  color: var(--se-detalhe);
+}
+.sangue-escuro.ficha .se-extensao :is(
+  small, .se-dica, .se-nota, .l4d-note, .metro-muted, .tlou-dica,
+  .log-muted, .log-kicker, .x64-suave
+) {
+  color: var(--se-texto-fraco);
+}
+.sangue-escuro.ficha .se-extensao :is(
+  .l4d-row, .l4d-registro, .metro-item, .metro-registro,
+  .tlou-registro, .x64-processo, .x64-registro, .log-item, .ds-item
+) {
+  border-color: var(--se-ext-borda);
+}
+.sangue-escuro.ficha .se-extensao button {
+  background: var(--se-ext-botao);
+  border-color: var(--se-ext-borda);
+  color: var(--se-texto);
+}
+.sangue-escuro.ficha .se-extensao button:hover {
+  background: color-mix(in srgb, var(--se-painel) 72%, var(--se-detalhe));
+  border-color: var(--se-detalhe);
+}
+.sangue-escuro.ficha .se-extensao :is(button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--se-detalhe);
+  outline-offset: 2px;
+}
+.sangue-escuro.ficha .se-extensao :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), select, textarea) {
+  background: var(--se-ext-campo);
+  border-color: var(--se-ext-borda);
+  color: var(--se-texto);
+}
+.sangue-escuro.ficha .se-extensao :is(input, textarea)::placeholder {
+  color: var(--se-texto-fraco);
+  opacity: 1;
+}

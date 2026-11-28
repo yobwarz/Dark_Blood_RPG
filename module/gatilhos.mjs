@@ -1,3 +1,4 @@
+import {registrarTurnosCombate} from './turnos-combate.mjs';
 import { prepararCartaoChat } from "./chat.mjs";
 /**
  * Gatilhos automáticos do Sangue Escuro: reagem a mudanças nos recursos, ao início dos turnos
@@ -10,19 +11,6 @@ function cartao(actor, titulo, corpo, botao = "") {
     speaker: ChatMessage.getSpeaker({ actor }),
     content: `<div class="se-flavor"><h3>${titulo}</h3>${corpo}${botao ? `<div class="se-botoes">${botao}</div>` : ""}</div>`
   });
-}
-
-const ultimoInicio = new Map();
-
-function iniciarTurno(combate, combatenteId) {
-  // Só o Mestre ativo atualiza, para não duplicar.
-  if (!game.users.activeGM?.isSelf) return;
-  const ator = combate.combatants.get(combatenteId)?.actor;
-  if (!ator) return;
-  const chave = `${combate.id}:${combate.round}:${combate.turn}`;
-  if (ultimoInicio.get(ator.id) === chave) return;
-  ultimoInicio.set(ator.id, chave);
-  ator.iniciarTurno();
 }
 
 export function registrarGatilhos() {
@@ -95,8 +83,7 @@ export function registrarGatilhos() {
   });
 
   /* ---- turnos ---- */
-  Hooks.on("combatTurnChange", (combate, anterior, atual) => iniciarTurno(combate, atual?.combatantId));
-  Hooks.on("combatStart", (combate) => iniciarTurno(combate, combate.combatant?.id));
+  registrarTurnosCombate();
 
   /* ---- botões nos cartões de chat ---- */
   Hooks.on("renderChatMessageHTML", (mensagem, html) => {
