@@ -2,6 +2,7 @@ import { resolverPenalidades, gravidadeFerimento, custoBonus } from "./drs-regra
 import { receberDano, iniciarTurnoDRS, serialAtor } from "./drs-runtime.mjs";
 import { imagemAutomatica } from "./icones.mjs";
 import { criarItemPorDialogo } from "./criacao-itens.mjs";
+import { golpeDaCriatura, escaparCriatura } from './criaturas.mjs';
 import { ATRIBUTOS, PERICIAS, MOCHILAS, CATEGORIAS_EQUIPAMENTO } from "./config.mjs";
 
 const API = () => game.sangueEscuro.api;
@@ -371,7 +372,7 @@ export class SEActor extends Actor {
       ui.notifications.warn("Não há combate ativo. Peça ao Mestre para criar o encontro.");
       return null;
     }
-    const existente = combate?.combatants.find((c) => c.actorId === this.id);
+    const existente = combate?.combatants.find((c) => this.isToken ? c.tokenId === this.token?.id && (c.sceneId ?? combate.scene?.id) === this.token?.parent?.id : c.actorId === this.id);
     if (existente?.initiative !== null && existente?.initiative !== undefined) {
       ui.notifications.info(`${this.name} já tem Iniciativa (${existente.initiative}). A ordem não muda durante o combate.`);
       return combate;
@@ -621,9 +622,10 @@ export class SEActor extends Actor {
   }
 
   /** Golpe de criatura (ficha simples). */
-  async rolarGolpeCriatura(event) {
-    if (Hooks.call("sangueEscuro.preAtaqueCriatura",this) === false) return null;
-    const s = this.system;
+  async rolarGolpeCriatura(event, {golpeId=null}={}) {
+    if (!this.podeAgir()) return ui.notifications.warn('Esta criatura não pode atacar neste estado.');
+    const s = golpeDaCriatura(this,golpeId);
+    if (Hooks.call("sangueEscuro.preAtaqueCriatura",this,{golpeId}) === false) return null;
     const alvo = game.user.targets.first()?.actor;
     const na = alvo ? Number(alvo.system.na ?? 10) : 10;
     const pen = this.penalidades("for", "ataque", { alvo });
@@ -635,19 +637,19 @@ export class SEActor extends Actor {
     const acertou = natural === 20 || roll.total >= na;
     const notas = [...pen.partes.map((p) => `${p.rotulo} ${sinal(p.valor)}`), modo > 0 ? "Vantagem" : "", modo < 0 ? "Desvantagem" : ""].filter(Boolean);
     const botoes = acertou
-      ? `<div class="se-botoes"><button type="button" data-se-acao="danoCriatura" data-actor="${this.uuid}">Rolar dano</button></div>` : "";
-    const flavor = `<div class="se-flavor"><h3>Ataque: ${this.name}</h3>
+      ? `<div class="se-botoes"><button type="button" data-se-acao="danoCriatura" data-actor="${this.uuid}" data-golpe="${escaparCriatura(golpeId??'')}">Rolar dano</button></div>` : "";
+    const flavor = `<div class="se-flavor"><h3>Ataque: ${escaparCriatura(s.nome)}</h3>
       <small>Ataque ${sinal(s.ataque)}${notas.length ? ` · ${notas.join(" · ")}` : ""} · contra ${alvo ? `${alvo.name} (NA ${na})` : "NA 10"}</small>
       <p class="se-resultado ${acertou ? "ok" : "falha"}">${acertou ? "Acerto" : "Erro"}</p>${botoes}</div>`;
     await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor: this }), flavor });
-    Hooks.callAll("sangueEscuro.ataqueCriatura", this, { roll, natural, acertou, alvo });
+    Hooks.callAll("sangueEscuro.ataqueCriatura", this, { roll, natural, acertou, alvo, golpeId });
   }
 
-  async rolarDanoCriatura() {
-    const s = this.system;
+  async rolarDanoCriatura({golpeId=null}={}) {
+    const s = golpeDaCriatura(this,golpeId);
     const roll = await new Roll(s.dano).evaluate();
-    const flavor = `<div class="se-flavor"><h3>Dano: ${this.name}</h3><p class="se-nota">${s.tipoDano}. O PR do alvo reduz o dano.</p></div>`;
-    const dadosDano = { origem: this.uuid, nome: this.name, total: roll.total, tipoDano: s.tipoDano, critico: false, efeito: "" };
+    const flavor = `<div class="se-flavor"><h3>Dano: ${escaparCriatura(s.nome)}</h3><p class="se-nota">${s.tipoDano}. O PR do alvo reduz o dano.</p></div>`;
+    const dadosDano = { origem: this.uuid, nome: s.nome, total: roll.total, tipoDano: s.tipoDano, critico: false, efeito: "", golpeId };
     Hooks.callAll("sangueEscuro.preDano", this, null, dadosDano);
     await roll.toMessage({
       speaker: ChatMessage.getSpeaker({ actor: this }), flavor,

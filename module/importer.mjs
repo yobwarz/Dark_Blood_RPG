@@ -3,6 +3,7 @@ import { imagemAutomatica } from "./icones.mjs";
 /** Importação selecionável, validada antes da gravação e sem duplicação em execuções repetidas. */
 const SISTEMA = 'sangue-escuro';
 const PACKS = {
+  perfis: { name: 'sangue-escuro-perfis', label: 'Sangue Escuro: Profissões e perfis', type: 'JournalEntry' },
   regras: { name: 'sangue-escuro-regras', label: 'Sangue Escuro: Regras (DRS)', type: 'JournalEntry' },
   habilidades: { name: 'sangue-escuro-habilidades', label: 'Sangue Escuro: Habilidades Passivas', type: 'Item' },
   equipamentos: { name: 'sangue-escuro-equipamentos', label: 'Sangue Escuro: Armas, Proteções e Equipamentos', type: 'Item' }
@@ -34,6 +35,7 @@ function regrasDocumento(nome, capitulos) {
 async function carregar(entry, cache) {
   if(entry.ext) { const data=await lerJson(entry.ext[entry.tipo]);return entry.tipo==='regras'?regrasDocumento(entry.ext.rotulo,data):data; }
   if(entry.tipo==='regras')return regrasDocumento('DRS consolidado 1.2 — 13-11-2026',await lerJson(`systems/${SISTEMA}/data/regras.json`));
+  if(entry.tipo==='perfis')return lerJson(`systems/${SISTEMA}/data/perfis.json`);
   const data=await (cache.itens??=lerJson(`systems/${SISTEMA}/data/itens.json`));
   return entry.tipo==='habilidades'?data.habilidades:[...data.armas,...data.protecoes,...data.equipamentos];
 }

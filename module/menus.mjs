@@ -1,3 +1,4 @@
+import {htmlPV} from './pv-visual.mjs';
 import {encerrarDia,hidratar,resolverPrivacao} from "./drs-sobrevivencia.mjs";
 import {progredirInfeccao,descontaminarDRS} from "./drs-runtime.mjs";
 /**
@@ -54,7 +55,7 @@ async function menuPV(actor) {
   const s = actor.system;
   const opcoes = [{ id: "dano", label: "Sofrer dano" }, { id: "cura", label: "Recuperar PV" }];
   if (s.pv.value <= 0) opcoes.push({ id: "morte", label: "Resistência à Morte" });
-  const op = await escolher("Pontos de Vida", opcoes, `<p>PV atuais: <strong>${s.pv.value}/${s.pv.max}</strong> · PR: ${s.pr}</p>`);
+  const op = await escolher("Pontos de Vida", opcoes, `<p>${htmlPV(actor)} · PR: ${s.pr}</p>`);
 
   if (op === "morte") return actor.rolarMorte();
 
@@ -70,7 +71,7 @@ async function menuPV(actor) {
     const resultado = await actor.receberDano(final,{causa:"dano manual"});
     const novo = resultado.pv;
     return falar(actor, "Dano sofrido",
-      `<p>${actor.name} sofre <strong>${final}</strong> de dano${f.pr ? ` (${bruto} − PR ${pr})` : ""}. PV: ${novo}/${max}.</p>`);
+      `<p>${actor.name} sofre <strong>${final}</strong> de dano${f.pr ? ` (${bruto} − PR ${pr})` : ""}. ${htmlPV(actor,{pv:{value:novo,max},chat:true})}.</p>`);
   }
 
   if (op === "cura") {
@@ -80,7 +81,7 @@ async function menuPV(actor) {
     const max = s.pv.max;
     const novo = clamp(antes + (Number(f.n) || 0), 0, max);
     await actor.update({ "system.pv.value": novo });
-    return falar(actor, "Recuperação", `<p>${actor.name} recupera ${novo - antes} PV. PV: ${novo}/${max}.</p>`);
+    return falar(actor, "Recuperação", `<p>${actor.name} recupera ${novo - antes} PV. ${htmlPV(actor,{pv:{value:novo,max},chat:true})}.</p>`);
   }
 }
 

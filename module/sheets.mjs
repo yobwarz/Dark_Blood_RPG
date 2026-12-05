@@ -1,3 +1,5 @@
+import {apresentarPV} from './pv-visual.mjs';
+import {formularioGolpe, removerGolpe, golpeDaCriatura} from './criaturas.mjs';
 import { abrirImagensAtor } from "./imagens-ator.mjs";
 import { GaleriaIcones } from "./icones-ui.mjs";
 import { enriquecerTexto, editarTexto, salvarTexto, cancelarTexto } from "./texto-rico.mjs";
@@ -163,6 +165,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       mk("ps", "Sanidade", ""),
       mk("estresse", "Estresse", s.estadoEstresse)
     ];
+    const saude = apresentarPV(actor);
+    if (!saude.numerico) {
+      const visual = r => r.campo !== "pv" ? r : {campo:"pv",rotulo:"Condição",saudeVisual:true,estado:saude.texto};
+      ctx.recursos = ctx.recursos.filter(r=>r.campo!=="pv" || saude.texto).map(visual);
+      ctx.resumo = ctx.resumo.filter(r=>r.campo!=="pv" || saude.texto).map(visual);
+    }
     ctx.secundarios = [
       mk("fome", "Fome", s.estadoFome),
       ...(api.regra("infeccaoZumbi", true) ? [mk("exposicao", "Exposição", "3 = Infecção")] : []),
@@ -478,11 +486,20 @@ export class AlternativeCharacterSheet extends CharacterSheet {
 export class CriaturaSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: ["sangue-escuro", "ficha", "ficha-criatura"],
-    position: { width: 560, height: 700 },
+    position: { width: 820, height: 840 },
     window: { resizable: true },
     form: { submitOnChange: true },
     actions: {
       atacar: CriaturaSheet.atacar,
+      golpeEditar: CriaturaSheet.golpeEditar,
+      golpeExcluir: CriaturaSheet.golpeExcluir,
+      golpeAtacar: CriaturaSheet.golpeAtacar,
+      golpeDano: CriaturaSheet.golpeDano,
+      habilidadeCriar: CriaturaSheet.habilidadeCriar,
+      habilidadeEditar: CriaturaSheet.habilidadeEditar,
+      habilidadeUsar: CriaturaSheet.habilidadeUsar,
+      habilidadeExcluir: CriaturaSheet.habilidadeExcluir,
+      rolarAtributo: CharacterSheet.rolarAtributo,
       ajustar: CriaturaSheet.ajustar,
       rolarIniciativa: CriaturaSheet.rolarIniciativa,
       dano: CriaturaSheet.dano,
@@ -502,6 +519,9 @@ export class CriaturaSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     ctx.system = this.actor.system;
     ctx.editable = this.isEditable;
     ctx.notasHTML = await enriquecerTexto(this.actor, "notas");
+    ctx.atributosCriatura=Object.entries(ATRIBUTOS).map(([chave,v])=>({chave,...v,...(this.actor.system.atributos?.[chave]??{valor:10,mod:0})}));
+    ctx.golpes=this.actor.system.golpes??[];
+    ctx.habilidadesCriatura=Array.from(this.actor.items?.values?.()??[]).filter(i=>i.type==='habilidade');
     ctx.opTipoDano = listaOpcoes(TIPOS_DANO);
     const apiC = apiSE();
     ctx.condicoes = Object.entries(CONDICOES)
@@ -514,6 +534,14 @@ export class CriaturaSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     return ctx;
   }
 
+  static async golpeEditar(event,target) { if(!this.isEditable)return;try{await formularioGolpe(this.actor,target.dataset.golpe||null);}catch(e){ui.notifications.warn(e.message);} }
+  static async golpeExcluir(event,target) { if(!this.isEditable)return;try{golpeDaCriatura(this.actor,target.dataset.golpe);if(await foundry.applications.api.DialogV2.confirm({window:{title:'Excluir ataque'},content:'<p>Excluir somente este ataque da criatura?</p>'}))await removerGolpe(this.actor,target.dataset.golpe);}catch(e){ui.notifications.warn(e.message);} }
+  static golpeAtacar(event,target) { if(this.actor.isOwner)return this.actor.rolarGolpeCriatura(event,{golpeId:target.dataset.golpe}); }
+  static golpeDano(event,target) { if(this.actor.isOwner)return this.actor.rolarDanoCriatura({golpeId:target.dataset.golpe}); }
+  static async habilidadeCriar() { if(!this.isEditable)return;const [item]=await this.actor.createEmbeddedDocuments('Item',[{name:'Nova habilidade',type:'habilidade'}]);return item.sheet.render(true); }
+  static habilidadeEditar(event,target) { const item=this.actor.items.get(target.dataset.itemId);if(item?.type==='habilidade')return item.sheet.render(true); }
+  static habilidadeUsar(event,target) { const item=this.actor.items.get(target.dataset.itemId);if(this.actor.isOwner&&item?.type==='habilidade')return this.actor.usarHabilidade(item); }
+  static async habilidadeExcluir(event,target) { if(!this.isEditable)return;const item=this.actor.items.get(target.dataset.itemId);if(item?.type==='habilidade'&&await foundry.applications.api.DialogV2.confirm({window:{title:'Excluir habilidade'},content:'<p>Excluir esta habilidade da criatura?</p>'}))return this.actor.deleteEmbeddedDocuments('Item',[item.id]); }
   static atacar(event) { return this.actor.rolarGolpeCriatura(event); }
   static rolarIniciativa() { return this.actor.entrarNoCombate(); }
 

@@ -7,6 +7,7 @@ const PASTAS={
  ds:{nome:'Dead Space',cor:'#628b9b',ordem:400000}
 };
 const FIXOS={
+ 'sangue-escuro-perfis':['base','Profissões e perfis','perfis'],
  'sangue-escuro-regras':['base','Regras (DRS)','regras'],
  'sangue-escuro-habilidades':['base','Habilidades','habilidades'],
  'sangue-escuro-equipamentos':['base','Armas e equipamentos','itens'],

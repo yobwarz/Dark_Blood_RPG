@@ -1,0 +1,632 @@
+[
+  {
+    "_id": "c3bcbda48d4ef7dd",
+    "name": "Autor",
+    "img": "systems/sangue-escuro/assets/perfis/academico.svg",
+    "pasta": "Antes do Apocalipse",
+    "flags": {
+      "sangue-escuro": {
+        "perfil": {
+          "name": "Autor",
+          "period": "Antes do Apocalipse",
+          "atributosPrioritarios": [
+            "Inteligência",
+            "Sabedoria"
+          ],
+          "proficiencias": [
+            "Enganação",
+            "Persuasão",
+            "Atuação",
+            "Investigação"
+          ],
+          "fonte": "Livro base — capítulo 04, Criação e perfis de personagens"
+        }
+      }
+    },
+    "pages": [
+      {
+        "name": "Autor",
+        "type": "text",
+        "text": {
+          "format": 1,
+          "content": "<section class=\"se-perfil-leitura\"><img src=\"systems/sangue-escuro/assets/perfis/academico.svg\" width=\"80\" height=\"80\" alt=\"\"><h1>Autor</h1><p>Antes do Apocalipse</p><h2>Atributos prioritários</h2><p>Inteligência, Sabedoria</p><h2>Quatro Proficiências</h2><p>Enganação, Persuasão, Atuação, Investigação</p><h2>Equipamento sugerido</h2><p>Caderno, documentos ou material de escrita</p><p>Perfis não são classes e não concedem benefícios extras. As quatro Proficiências consomem os 20 PE iniciais. Equipamentos característicos não substituem as regras de Inventário e não garantem recursos especiais.</p><p>Referência: livro base, capítulo 04 — Criação e perfis de personagens. Nomenclatura preservada do livro.</p></section>"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "441769dbd529f097",
+    "name": "Médico",
+    "img": "systems/sangue-escuro/assets/perfis/agente-de-saude.svg",
+    "pasta": "Antes do Apocalipse",
+    "flags": {
+      "sangue-escuro": {
+        "perfil": {
+          "name": "Médico",
+          "period": "Antes do Apocalipse",
+          "atributosPrioritarios": [
+            "Inteligência",
+            "Sabedoria"
+          ],
+          "proficiencias": [
+            "Medicina",
+            "Investigação",
+            "Percepção",
+            "Sobrevivência"
+          ],
+          "fonte": "Livro base — capítulo 04, Criação e perfis de personagens"
+        }
+      }
+    },
+    "pages": [
+      {
+        "name": "Médico",
+        "type": "text",
+        "text": {
+          "format": 1,
+          "content": "<section class=\"se-perfil-leitura\"><img src=\"systems/sangue-escuro/assets/perfis/agente-de-saude.svg\" width=\"80\" height=\"80\" alt=\"\"><h1>Médico</h1><p>Antes do Apocalipse</p><h2>Atributos prioritários</h2><p>Inteligência, Sabedoria</p><h2>Quatro Proficiências</h2><p>Medicina, Investigação, Percepção, Sobrevivência</p><h2>Equipamento sugerido</h2><p>Bandagens ou suprimentos médicos básicos</p><p>Perfis não são classes e não concedem benefícios extras. As quatro Proficiências consomem os 20 PE iniciais. Equipamentos característicos não substituem as regras de Inventário e não garantem recursos especiais.</p><p>Referência: livro base, capítulo 04 — Criação e perfis de personagens. Nomenclatura preservada do livro.</p></section>"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "b94e6e61426877bc",
+    "name": "Enfermeiro",
+    "img": "systems/sangue-escuro/assets/perfis/agente-de-saude.svg",
+    "pasta": "Antes do Apocalipse",
+    "flags": {
+      "sangue-escuro": {
+        "perfil": {
+          "name": "Enfermeiro",
+          "period": "Antes do Apocalipse",
+          "atributosPrioritarios": [
+            "Inteligência",
+            "Constituição"
+          ],
+          "proficiencias": [
+            "Medicina",
+            "Percepção",
+            "Investigação",
+            "Persuasão"
+          ],
+          "fonte": "Livro base — capítulo 04, Criação e perfis de personagens"
+        }
+      }
+    },
+    "pages": [
+      {
+        "name": "Enfermeiro",
+        "type": "text",
+        "text": {
+          "format": 1,
+          "content": "<section class=\"se-perfil-leitura\"><img src=\"systems/sangue-escuro/assets/perfis/agente-de-saude.svg\" width=\"80\" height=\"80\" alt=\"\"><h1>Enfermeiro</h1><p>Antes do Apocalipse</p><h2>Atributos prioritários</h2><p>Inteligência, Constituição</p><h2>Quatro Proficiências</h2><p>Medicina, Percepção, Investigação, Persuasão</p><p>Perfis não são classes e não concedem benefícios extras. As quatro Proficiências consomem os 20 PE iniciais. Equipamentos característicos não substituem as regras de Inventário e não garantem recursos especiais.</p><p>Referência: livro base, capítulo 04 — Criação e perfis de personagens. Nomenclatura preservada do livro.</p></section>"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "5688f1958235f413",
+    "name": "Policial",
+    "img": "systems/sangue-escuro/assets/perfis/policial.svg",
+    "pasta": "Antes do Apocalipse",
+    "flags": {
+      "sangue-escuro": {
+        "perfil": {
+          "name": "Policial",
+          "period": "Antes do Apocalipse",
+          "atributosPrioritarios": [
+            "Agilidade",
+            "Constituição"
+          ],
+          "proficiencias": [
+            "Percepção",
+            "Investigação",
+            "Intimidação",
+            "Atletismo"
+          ],
+          "fonte": "Livro base — capítulo 04, Criação e perfis de personagens"
+        }
+      }
+    },
+    "pages": [
+      {
+        "name": "Policial",
+        "type": "text",
+        "text": {
+          "format": 1,
+          "content": "<section class=\"se-perfil-leitura\"><img src=\"systems/sangue-escuro/assets/perfis/policial.svg\" width=\"80\" height=\"80\" alt=\"\"><h1>Policial</h1><p>Antes do Apocalipse</p><h2>Atributos prioritários</h2><p>Agilidade, Constituição</p><h2>Quatro Proficiências</h2><p>Percepção, Investigação, Intimidação, Atletismo</p><h2>Equipamento sugerido</h2><p>Lanterna ou equipamento de proteção simples</p><p>Perfis não são classes e não concedem benefícios extras. As quatro Proficiências consomem os 20 PE iniciais. Equipamentos característicos não substituem as regras de Inventário e não garantem recursos especiais.</p><p>Referência: livro base, capítulo 04 — Criação e perfis de personagens. Nomenclatura preservada do livro.</p></section>"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "7853e1be6d386234",
+    "name": "Mecânico",
+    "img": "systems/sangue-escuro/assets/perfis/operario.svg",
+    "pasta": "Antes do Apocalipse",
+    "flags": {
+      "sangue-escuro": {
+        "perfil": {
+          "name": "Mecânico",
+          "period": "Antes do Apocalipse",
+          "atributosPrioritarios": [
+            "Inteligência",
+            "Agilidade"
+          ],
+          "proficiencias": [
+            "Mecânica",
+            "Investigação",
+            "Percepção",
+            "Prestidigitação"
+          ],
+          "fonte": "Livro base — capítulo 04, Criação e perfis de personagens"
+        }
+      }
+    },
+    "pages": [
+      {
+        "name": "Mecânico",
+        "type": "text",
+        "text": {
+          "format": 1,
+          "content": "<section class=\"se-perfil-leitura\"><img src=\"systems/sangue-escuro/assets/perfis/operario.svg\" width=\"80\" height=\"80\" alt=\"\"><h1>Mecânico</h1><p>Antes do Apocalipse</p><h2>Atributos prioritários</h2><p>Inteligência, Agilidade</p><h2>Quatro Proficiências</h2><p>Mecânica, Investigação, Percepção, Prestidigitação</p><h2>Equipamento sugerido</h2><p>Ferramenta simples de manutenção</p><p>Perfis não são classes e não concedem benefícios extras. As quatro Proficiências consomem os 20 PE iniciais. Equipamentos característicos não substituem as regras de Inventário e não garantem recursos especiais.</p><p>Referência: livro base, capítulo 04 — Criação e perfis de personagens. Nomenclatura preservada do livro.</p></section>"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "5681f81ceb213141",
+    "name": "Professor",
+    "img": "systems/sangue-escuro/assets/perfis/academico.svg",
+    "pasta": "Antes do Apocalipse",
+    "flags": {
+      "sangue-escuro": {
+        "perfil": {
+          "name": "Professor",
+          "period": "Antes do Apocalipse",
+          "atributosPrioritarios": [
+            "Inteligência",
+            "Sabedoria"
+          ],
+          "proficiencias": [
+            "Investigação",
+            "Persuasão",
+            "Percepção",
+            "Atuação"
+          ],
+          "fonte": "Livro base — capítulo 04, Criação e perfis de personagens"
+        }
+      }
+    },
+    "pages": [
+      {
+        "name": "Professor",
+        "type": "text",
+        "text": {
+          "format": 1,
+          "content": "<section class=\"se-perfil-leitura\"><img src=\"systems/sangue-escuro/assets/perfis/academico.svg\" width=\"80\" height=\"80\" alt=\"\"><h1>Professor</h1><p>Antes do Apocalipse</p><h2>Atributos prioritários</h2><p>Inteligência, Sabedoria</p><h2>Quatro Proficiências</h2><p>Investigação, Persuasão, Percepção, Atuação</p><h2>Equipamento sugerido</h2><p>Caderno, documentos ou material de escrita</p><p>Perfis não são classes e não concedem benefícios extras. As quatro Proficiências consomem os 20 PE iniciais. Equipamentos característicos não substituem as regras de Inventário e não garantem recursos especiais.</p><p>Referência: livro base, capítulo 04 — Criação e perfis de personagens. Nomenclatura preservada do livro.</p></section>"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "d89c73af7218daea",
+    "name": "Atleta",
+    "img": "systems/sangue-escuro/assets/perfis/atleta.svg",
+    "pasta": "Antes do Apocalipse",
+    "flags": {
+      "sangue-escuro": {
+        "perfil": {
+          "name": "Atleta",
+          "period": "Antes do Apocalipse",
+          "atributosPrioritarios": [
+            "Força",
+            "Agilidade"
+          ],
+          "proficiencias": [
+            "Atletismo",
+            "Acrobacia",
+            "Percepção",
+            "Sobrevivência"
+          ],
+          "fonte": "Livro base — capítulo 04, Criação e perfis de personagens"
+        }
+      }
+    },
+    "pages": [
+      {
+        "name": "Atleta",
+        "type": "text",
+        "text": {
+          "format": 1,
+          "content": "<section class=\"se-perfil-leitura\"><img src=\"systems/sangue-escuro/assets/perfis/atleta.svg\" width=\"80\" height=\"80\" alt=\"\"><h1>Atleta</h1><p>Antes do Apocalipse</p><h2>Atributos prioritários</h2><p>Força, Agilidade</p><h2>Quatro Proficiências</h2><p>Atletismo, Acrobacia, Percepção, Sobrevivência</p><p>Perfis não são classes e não concedem benefícios extras. As quatro Proficiências consomem os 20 PE iniciais. Equipamentos característicos não substituem as regras de Inventário e não garantem recursos especiais.</p><p>Referência: livro base, capítulo 04 — Criação e perfis de personagens. Nomenclatura preservada do livro.</p></section>"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "f1b6b0995480c062",
+    "name": "Caçador",
+    "img": "systems/sangue-escuro/assets/perfis/mateiro.svg",
+    "pasta": "Antes do Apocalipse",
+    "flags": {
+      "sangue-escuro": {
+        "perfil": {
+          "name": "Caçador",
+          "period": "Antes do Apocalipse",
+          "atributosPrioritarios": [
+            "Agilidade",
+            "Sabedoria"
+          ],
+          "proficiencias": [
+            "Sobrevivência",
+            "Percepção",
+            "Furtividade",
+            "Investigação"
+          ],
+          "fonte": "Livro base — capítulo 04, Criação e perfis de personagens"
+        }
+      }
+    },
+    "pages": [
+      {
+        "name": "Caçador",
+        "type": "text",
+        "text": {
+          "format": 1,
+          "content": "<section class=\"se-perfil-leitura\"><img src=\"systems/sangue-escuro/assets/perfis/mateiro.svg\" width=\"80\" height=\"80\" alt=\"\"><h1>Caçador</h1><p>Antes do Apocalipse</p><h2>Atributos prioritários</h2><p>Agilidade, Sabedoria</p><h2>Quatro Proficiências</h2><p>Sobrevivência, Percepção, Furtividade, Investigação</p><h2>Equipamento sugerido</h2><p>Corda ou ferramenta de exploração</p><p>Perfis não são classes e não concedem benefícios extras. As quatro Proficiências consomem os 20 PE iniciais. Equipamentos característicos não substituem as regras de Inventário e não garantem recursos especiais.</p><p>Referência: livro base, capítulo 04 — Criação e perfis de personagens. Nomenclatura preservada do livro.</p></section>"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "e78fe97416471a3f",
+    "name": "Cozinheiro",
+    "img": "systems/sangue-escuro/assets/perfis/chef.svg",
+    "pasta": "Antes do Apocalipse",
+    "flags": {
+      "sangue-escuro": {
+        "perfil": {
+          "name": "Cozinheiro",
+          "period": "Antes do Apocalipse",
+          "atributosPrioritarios": [
+            "Inteligência",
+            "Constituição"
+          ],
+          "proficiencias": [
+            "Sobrevivência",
+            "Percepção",
+            "Investigação",
+            "Medicina"
+          ],
+          "fonte": "Livro base — capítulo 04, Criação e perfis de personagens"
+        }
+      }
+    },
+    "pages": [
+      {
+        "name": "Cozinheiro",
+        "type": "text",
+        "text": {
+          "format": 1,
+          "content": "<section class=\"se-perfil-leitura\"><img src=\"systems/sangue-escuro/assets/perfis/chef.svg\" width=\"80\" height=\"80\" alt=\"\"><h1>Cozinheiro</h1><p>Antes do Apocalipse</p><h2>Atributos prioritários</h2><p>Inteligência, Constituição</p><h2>Quatro Proficiências</h2><p>Sobrevivência, Percepção, Investigação, Medicina</p><h2>Equipamento sugerido</h2><p>Utensílio de cozinha</p><p>Perfis não são classes e não concedem benefícios extras. As quatro Proficiências consomem os 20 PE iniciais. Equipamentos característicos não substituem as regras de Inventário e não garantem recursos especiais.</p><p>Referência: livro base, capítulo 04 — Criação e perfis de personagens. Nomenclatura preservada do livro.</p></section>"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "a681edf995416db9",
+    "name": "Estudante",
+    "img": "systems/sangue-escuro/assets/perfis/academico.svg",
+    "pasta": "Antes do Apocalipse",
+    "flags": {
+      "sangue-escuro": {
+        "perfil": {
+          "name": "Estudante",
+          "period": "Antes do Apocalipse",
+          "atributosPrioritarios": [
+            "Inteligência",
+            "Agilidade"
+          ],
+          "proficiencias": [
+            "Investigação",
+            "Percepção",
+            "Persuasão",
+            "Furtividade"
+          ],
+          "fonte": "Livro base — capítulo 04, Criação e perfis de personagens"
+        }
+      }
+    },
+    "pages": [
+      {
+        "name": "Estudante",
+        "type": "text",
+        "text": {
+          "format": 1,
+          "content": "<section class=\"se-perfil-leitura\"><img src=\"systems/sangue-escuro/assets/perfis/academico.svg\" width=\"80\" height=\"80\" alt=\"\"><h1>Estudante</h1><p>Antes do Apocalipse</p><h2>Atributos prioritários</h2><p>Inteligência, Agilidade</p><h2>Quatro Proficiências</h2><p>Investigação, Percepção, Persuasão, Furtividade</p><h2>Equipamento sugerido</h2><p>Caderno, documentos ou material de escrita</p><p>Perfis não são classes e não concedem benefícios extras. As quatro Proficiências consomem os 20 PE iniciais. Equipamentos característicos não substituem as regras de Inventário e não garantem recursos especiais.</p><p>Referência: livro base, capítulo 04 — Criação e perfis de personagens. Nomenclatura preservada do livro.</p></section>"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "a877f2aaaea6e5c6",
+    "name": "Explorador",
+    "img": "systems/sangue-escuro/assets/perfis/explorador.svg",
+    "pasta": "Depois do Apocalipse",
+    "flags": {
+      "sangue-escuro": {
+        "perfil": {
+          "name": "Explorador",
+          "period": "Depois do Apocalipse",
+          "atributosPrioritarios": [
+            "Agilidade",
+            "Sabedoria"
+          ],
+          "proficiencias": [
+            "Sobrevivência",
+            "Percepção",
+            "Furtividade",
+            "Investigação"
+          ],
+          "fonte": "Livro base — capítulo 04, Criação e perfis de personagens"
+        }
+      }
+    },
+    "pages": [
+      {
+        "name": "Explorador",
+        "type": "text",
+        "text": {
+          "format": 1,
+          "content": "<section class=\"se-perfil-leitura\"><img src=\"systems/sangue-escuro/assets/perfis/explorador.svg\" width=\"80\" height=\"80\" alt=\"\"><h1>Explorador</h1><p>Depois do Apocalipse</p><h2>Atributos prioritários</h2><p>Agilidade, Sabedoria</p><h2>Quatro Proficiências</h2><p>Sobrevivência, Percepção, Furtividade, Investigação</p><h2>Equipamento sugerido</h2><p>Corda ou ferramenta de exploração</p><p>Perfis não são classes e não concedem benefícios extras. As quatro Proficiências consomem os 20 PE iniciais. Equipamentos característicos não substituem as regras de Inventário e não garantem recursos especiais.</p><p>Referência: livro base, capítulo 04 — Criação e perfis de personagens. Nomenclatura preservada do livro.</p></section>"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "b5fe21931c028bea",
+    "name": "Catador",
+    "img": "systems/sangue-escuro/assets/perfis/explorador.svg",
+    "pasta": "Depois do Apocalipse",
+    "flags": {
+      "sangue-escuro": {
+        "perfil": {
+          "name": "Catador",
+          "period": "Depois do Apocalipse",
+          "atributosPrioritarios": [
+            "Agilidade",
+            "Inteligência"
+          ],
+          "proficiencias": [
+            "Investigação",
+            "Percepção",
+            "Furtividade",
+            "Prestidigitação"
+          ],
+          "fonte": "Livro base — capítulo 04, Criação e perfis de personagens"
+        }
+      }
+    },
+    "pages": [
+      {
+        "name": "Catador",
+        "type": "text",
+        "text": {
+          "format": 1,
+          "content": "<section class=\"se-perfil-leitura\"><img src=\"systems/sangue-escuro/assets/perfis/explorador.svg\" width=\"80\" height=\"80\" alt=\"\"><h1>Catador</h1><p>Depois do Apocalipse</p><h2>Atributos prioritários</h2><p>Agilidade, Inteligência</p><h2>Quatro Proficiências</h2><p>Investigação, Percepção, Furtividade, Prestidigitação</p><h2>Equipamento sugerido</h2><p>Mochila ou recipiente de transporte</p><p>Perfis não são classes e não concedem benefícios extras. As quatro Proficiências consomem os 20 PE iniciais. Equipamentos característicos não substituem as regras de Inventário e não garantem recursos especiais.</p><p>Referência: livro base, capítulo 04 — Criação e perfis de personagens. Nomenclatura preservada do livro.</p></section>"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "ca388feb978fd3d3",
+    "name": "Vigia",
+    "img": "systems/sangue-escuro/assets/perfis/lutador.svg",
+    "pasta": "Depois do Apocalipse",
+    "flags": {
+      "sangue-escuro": {
+        "perfil": {
+          "name": "Vigia",
+          "period": "Depois do Apocalipse",
+          "atributosPrioritarios": [
+            "Sabedoria",
+            "Constituição"
+          ],
+          "proficiencias": [
+            "Percepção",
+            "Sobrevivência",
+            "Furtividade",
+            "Atletismo"
+          ],
+          "fonte": "Livro base — capítulo 04, Criação e perfis de personagens"
+        }
+      }
+    },
+    "pages": [
+      {
+        "name": "Vigia",
+        "type": "text",
+        "text": {
+          "format": 1,
+          "content": "<section class=\"se-perfil-leitura\"><img src=\"systems/sangue-escuro/assets/perfis/lutador.svg\" width=\"80\" height=\"80\" alt=\"\"><h1>Vigia</h1><p>Depois do Apocalipse</p><h2>Atributos prioritários</h2><p>Sabedoria, Constituição</p><h2>Quatro Proficiências</h2><p>Percepção, Sobrevivência, Furtividade, Atletismo</p><p>Perfis não são classes e não concedem benefícios extras. As quatro Proficiências consomem os 20 PE iniciais. Equipamentos característicos não substituem as regras de Inventário e não garantem recursos especiais.</p><p>Referência: livro base, capítulo 04 — Criação e perfis de personagens. Nomenclatura preservada do livro.</p></section>"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "88f67bf0d1108de9",
+    "name": "Socorrista",
+    "img": "systems/sangue-escuro/assets/perfis/agente-de-saude.svg",
+    "pasta": "Depois do Apocalipse",
+    "flags": {
+      "sangue-escuro": {
+        "perfil": {
+          "name": "Socorrista",
+          "period": "Depois do Apocalipse",
+          "atributosPrioritarios": [
+            "Inteligência",
+            "Sabedoria"
+          ],
+          "proficiencias": [
+            "Medicina",
+            "Percepção",
+            "Investigação",
+            "Sobrevivência"
+          ],
+          "fonte": "Livro base — capítulo 04, Criação e perfis de personagens"
+        }
+      }
+    },
+    "pages": [
+      {
+        "name": "Socorrista",
+        "type": "text",
+        "text": {
+          "format": 1,
+          "content": "<section class=\"se-perfil-leitura\"><img src=\"systems/sangue-escuro/assets/perfis/agente-de-saude.svg\" width=\"80\" height=\"80\" alt=\"\"><h1>Socorrista</h1><p>Depois do Apocalipse</p><h2>Atributos prioritários</h2><p>Inteligência, Sabedoria</p><h2>Quatro Proficiências</h2><p>Medicina, Percepção, Investigação, Sobrevivência</p><h2>Equipamento sugerido</h2><p>Bandagens ou suprimentos médicos básicos</p><p>Perfis não são classes e não concedem benefícios extras. As quatro Proficiências consomem os 20 PE iniciais. Equipamentos característicos não substituem as regras de Inventário e não garantem recursos especiais.</p><p>Referência: livro base, capítulo 04 — Criação e perfis de personagens. Nomenclatura preservada do livro.</p></section>"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "7acf0fb6809a637b",
+    "name": "Defensor",
+    "img": "systems/sangue-escuro/assets/perfis/lutador.svg",
+    "pasta": "Depois do Apocalipse",
+    "flags": {
+      "sangue-escuro": {
+        "perfil": {
+          "name": "Defensor",
+          "period": "Depois do Apocalipse",
+          "atributosPrioritarios": [
+            "Força",
+            "Constituição"
+          ],
+          "proficiencias": [
+            "Atletismo",
+            "Percepção",
+            "Intimidação",
+            "Sobrevivência"
+          ],
+          "fonte": "Livro base — capítulo 04, Criação e perfis de personagens"
+        }
+      }
+    },
+    "pages": [
+      {
+        "name": "Defensor",
+        "type": "text",
+        "text": {
+          "format": 1,
+          "content": "<section class=\"se-perfil-leitura\"><img src=\"systems/sangue-escuro/assets/perfis/lutador.svg\" width=\"80\" height=\"80\" alt=\"\"><h1>Defensor</h1><p>Depois do Apocalipse</p><h2>Atributos prioritários</h2><p>Força, Constituição</p><h2>Quatro Proficiências</h2><p>Atletismo, Percepção, Intimidação, Sobrevivência</p><h2>Equipamento sugerido</h2><p>Lanterna ou equipamento de proteção simples</p><p>Perfis não são classes e não concedem benefícios extras. As quatro Proficiências consomem os 20 PE iniciais. Equipamentos característicos não substituem as regras de Inventário e não garantem recursos especiais.</p><p>Referência: livro base, capítulo 04 — Criação e perfis de personagens. Nomenclatura preservada do livro.</p></section>"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "4919b8c6247e8513",
+    "name": "Batedor",
+    "img": "systems/sangue-escuro/assets/perfis/explorador.svg",
+    "pasta": "Depois do Apocalipse",
+    "flags": {
+      "sangue-escuro": {
+        "perfil": {
+          "name": "Batedor",
+          "period": "Depois do Apocalipse",
+          "atributosPrioritarios": [
+            "Agilidade",
+            "Constituição"
+          ],
+          "proficiencias": [
+            "Furtividade",
+            "Acrobacia",
+            "Percepção",
+            "Sobrevivência"
+          ],
+          "fonte": "Livro base — capítulo 04, Criação e perfis de personagens"
+        }
+      }
+    },
+    "pages": [
+      {
+        "name": "Batedor",
+        "type": "text",
+        "text": {
+          "format": 1,
+          "content": "<section class=\"se-perfil-leitura\"><img src=\"systems/sangue-escuro/assets/perfis/explorador.svg\" width=\"80\" height=\"80\" alt=\"\"><h1>Batedor</h1><p>Depois do Apocalipse</p><h2>Atributos prioritários</h2><p>Agilidade, Constituição</p><h2>Quatro Proficiências</h2><p>Furtividade, Acrobacia, Percepção, Sobrevivência</p><h2>Equipamento sugerido</h2><p>Mochila ou recipiente de transporte</p><p>Perfis não são classes e não concedem benefícios extras. As quatro Proficiências consomem os 20 PE iniciais. Equipamentos característicos não substituem as regras de Inventário e não garantem recursos especiais.</p><p>Referência: livro base, capítulo 04 — Criação e perfis de personagens. Nomenclatura preservada do livro.</p></section>"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "bcfdb167c4dfecb7",
+    "name": "Negociador",
+    "img": "systems/sangue-escuro/assets/perfis/motorista.svg",
+    "pasta": "Depois do Apocalipse",
+    "flags": {
+      "sangue-escuro": {
+        "perfil": {
+          "name": "Negociador",
+          "period": "Depois do Apocalipse",
+          "atributosPrioritarios": [
+            "Sabedoria",
+            "Inteligência"
+          ],
+          "proficiencias": [
+            "Persuasão",
+            "Enganação",
+            "Investigação",
+            "Percepção"
+          ],
+          "fonte": "Livro base — capítulo 04, Criação e perfis de personagens"
+        }
+      }
+    },
+    "pages": [
+      {
+        "name": "Negociador",
+        "type": "text",
+        "text": {
+          "format": 1,
+          "content": "<section class=\"se-perfil-leitura\"><img src=\"systems/sangue-escuro/assets/perfis/motorista.svg\" width=\"80\" height=\"80\" alt=\"\"><h1>Negociador</h1><p>Depois do Apocalipse</p><h2>Atributos prioritários</h2><p>Sabedoria, Inteligência</p><h2>Quatro Proficiências</h2><p>Persuasão, Enganação, Investigação, Percepção</p><h2>Equipamento sugerido</h2><p>Objeto de troca de pequeno valor</p><p>Perfis não são classes e não concedem benefícios extras. As quatro Proficiências consomem os 20 PE iniciais. Equipamentos característicos não substituem as regras de Inventário e não garantem recursos especiais.</p><p>Referência: livro base, capítulo 04 — Criação e perfis de personagens. Nomenclatura preservada do livro.</p></section>"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "b9b2a77a0393a530",
+    "name": "Técnico de Abrigo",
+    "img": "systems/sangue-escuro/assets/perfis/motorista.svg",
+    "pasta": "Depois do Apocalipse",
+    "flags": {
+      "sangue-escuro": {
+        "perfil": {
+          "name": "Técnico de Abrigo",
+          "period": "Depois do Apocalipse",
+          "atributosPrioritarios": [
+            "Inteligência",
+            "Agilidade"
+          ],
+          "proficiencias": [
+            "Mecânica",
+            "Investigação",
+            "Percepção",
+            "Sobrevivência"
+          ],
+          "fonte": "Livro base — capítulo 04, Criação e perfis de personagens"
+        }
+      }
+    },
+    "pages": [
+      {
+        "name": "Técnico de Abrigo",
+        "type": "text",
+        "text": {
+          "format": 1,
+          "content": "<section class=\"se-perfil-leitura\"><img src=\"systems/sangue-escuro/assets/perfis/motorista.svg\" width=\"80\" height=\"80\" alt=\"\"><h1>Técnico de Abrigo</h1><p>Depois do Apocalipse</p><h2>Atributos prioritários</h2><p>Inteligência, Agilidade</p><h2>Quatro Proficiências</h2><p>Mecânica, Investigação, Percepção, Sobrevivência</p><h2>Equipamento sugerido</h2><p>Ferramenta simples de manutenção</p><p>Perfis não são classes e não concedem benefícios extras. As quatro Proficiências consomem os 20 PE iniciais. Equipamentos característicos não substituem as regras de Inventário e não garantem recursos especiais.</p><p>Referência: livro base, capítulo 04 — Criação e perfis de personagens. Nomenclatura preservada do livro.</p></section>"
+        }
+      }
+    ]
+  }
+]

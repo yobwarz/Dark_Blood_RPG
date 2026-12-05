@@ -1,9 +1,9 @@
 <div class="se-ficha se-simples se-criatura">
 
   <div class="se-ornamento-topo" aria-hidden="true">
-    <span class="fio"></span><i></i><i class="grande"></i><i></i><span class="fio"></span>
+    <span class="fio"></span><span class="fio"></span>
     <em>Ficha de Criatura</em>
-    <span class="fio"></span><i></i><i class="grande"></i><i></i><span class="fio"></span>
+    <span class="fio"></span><span class="fio"></span>
   </div>
 
   <section class="se-cabeca-simples">
@@ -38,8 +38,25 @@
     <label class="se-estat"><span>Iniciativa</span><input type="number" name="system.iniciativa" value="{{system.iniciativa}}"></label>
   </section>
 
+  <section class="se-painel se-criatura-identidade">
+    <h3>Características</h3>
+    <div class="se-dois">
+      <label>Classificação / natureza<input name="system.classificacao" value="{{system.classificacao}}" placeholder="Ex.: Morto-vivo, animal, humanoide"></label>
+      <label>Sentidos<input name="system.sentidos" value="{{system.sentidos}}" placeholder="Ex.: Olfato apurado"></label>
+      <label>Resistências / imunidades<input name="system.resistencias" value="{{system.resistencias}}" placeholder="Conforme a descrição e o cenário"></label>
+      <label>Vulnerabilidades<input name="system.vulnerabilidades" value="{{system.vulnerabilidades}}" placeholder="Fraquezas específicas"></label>
+    </div>
+    <p class="se-nota">Características descritivas. Confira os efeitos na aplicação de dano e nas regras do cenário.</p>
+  </section>
   <section class="se-painel">
-    <h3>Ataque</h3>
+    <h3>Atributos e testes</h3>
+    <div class="se-criatura-atributos">{{#each atributosCriatura}}
+      <label><button type="button" data-action="rolarAtributo" data-chave="{{chave}}" title="Testar {{nome}}">{{sigla}}</button><input type="number" name="system.atributos.{{chave}}.valor" value="{{valor}}" min="1" aria-label="{{nome}}"><small>{{mod}}</small></label>
+    {{/each}}</div>
+    <p class="se-nota">Clique na sigla para testar. Shift: Vantagem · Ctrl: Desvantagem.</p>
+  </section>
+  <section class="se-painel">
+    <h3>Ataque principal</h3>
     <div class="se-tres">
       <label>Bônus de ataque<input type="number" name="system.ataque" value="{{system.ataque}}"></label>
       <label>Dano<input type="text" name="system.dano" value="{{system.dano}}"></label>
@@ -52,6 +69,21 @@
     </div>
   </section>
 
+  <section class="se-painel se-criatura-acoes">
+    <header class="se-criatura-titulo"><h3>Outros ataques</h3>{{#if editable}}<button type="button" data-action="golpeEditar">Adicionar ataque</button>{{/if}}</header>
+    {{#each golpes}}
+    <article class="se-criatura-acao">
+      <div><strong>{{nome}}</strong><small>Bônus {{ataque}} · {{dano}} · {{tipoDano}}</small>{{#if descricao}}<p>{{descricao}}</p>{{/if}}</div>
+      <div class="se-criatura-controles"><button type="button" data-action="golpeAtacar" data-golpe="{{id}}">Atacar</button><button type="button" data-action="golpeDano" data-golpe="{{id}}">Dano</button>{{#if ../editable}}<button type="button" data-action="golpeEditar" data-golpe="{{id}}">Editar</button><button type="button" data-action="golpeExcluir" data-golpe="{{id}}">Excluir</button>{{/if}}</div>
+    </article>
+    {{else}}<p class="se-nota">Adicione mordidas, garras ou outros ataques com bônus e dano próprios. O ataque principal continua disponível acima.</p>{{/each}}
+  </section>
+  <section class="se-painel se-criatura-acoes">
+    <header class="se-criatura-titulo"><h3>Habilidades e traços</h3>{{#if editable}}<button type="button" data-action="habilidadeCriar">Adicionar habilidade</button>{{/if}}</header>
+    {{#each habilidadesCriatura}}
+    <article class="se-criatura-acao"><img src="{{img}}" alt=""><div><strong>{{name}}</strong>{{#if system.usos.max}}<small>{{system.usos.value}} / {{system.usos.max}} usos</small>{{else}}<small>Conforme descrição</small>{{/if}}</div><div class="se-criatura-controles"><button type="button" data-action="habilidadeUsar" data-item-id="{{id}}">Usar</button><button type="button" data-action="habilidadeEditar" data-item-id="{{id}}">Descrição / editar</button>{{#if ../editable}}<button type="button" data-action="habilidadeExcluir" data-item-id="{{id}}">Excluir</button>{{/if}}</div></article>
+    {{else}}<p class="se-nota">Registre passivas, ações especiais e habilidades com usos limitados. Efeitos e custos específicos seguem a descrição.</p>{{/each}}
+  </section>
   <section class="se-painel">
     <h3>Condições</h3>
     <div class="se-chips">

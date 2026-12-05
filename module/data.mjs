@@ -120,6 +120,11 @@ export class CriaturaData extends foundry.abstract.TypeDataModel {
       dano: str("1d4"),
       tipoDano: str("Contundente", { choices: TIPOS_DANO, blank: false }),
       integrantes: int(1, { min: 1 }),
+      classificacao: str(),
+      sentidos: str(),
+      resistencias: str(),
+      vulnerabilidades: str(),
+      golpes: new (f().ArrayField)(new (f().SchemaField)({id:str(),nome:str(),ataque:int(),dano:str('1d4'),tipoDano:str('Contundente',{choices:TIPOS_DANO}),descricao:str()}),{initial:[]}),
       semCirculacao: bool(true),              // imune a Sangramento (mortos-vivos)
       condicoes: schemaCondicoes(),
       notas: html()

@@ -668,3 +668,28 @@ img[src*="modules/sangue-escuro-fear-and-hunger/assets/icones/"] { background-co
 
 /* Emblema da pausa: mantém as dimensões e a legenda nativas. */
 #pause img.se-simbolo-pausa { object-fit: contain; }
+
+/* Creature sheet: native controls, no decorative circles. */
+.sangue-escuro .se-criatura-atributos{display:grid;grid-template-columns:repeat(7,minmax(45px,1fr));gap:8px}
+.sangue-escuro .se-criatura-atributos label{display:flex;flex-direction:column;align-items:center;border:1px solid var(--se-detalhe);border-radius:9px;padding:6px;background:var(--se-painel)}
+.sangue-escuro .se-criatura-atributos button{width:100%;border:0;background:transparent;color:var(--se-detalhe);font-size:12px}
+.sangue-escuro .se-criatura-atributos input{text-align:center;font-size:20px;min-width:0;width:100%}
+.sangue-escuro .se-criatura-atributos small{font-size:11px;color:var(--se-texto-fraco)}
+.sangue-escuro .se-criatura .se-dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sangue-escuro .se-criatura-titulo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.sangue-escuro .se-criatura-titulo h3{margin:0}.sangue-escuro .se-criatura-titulo button{width:auto;flex:0 0 auto;font-size:12px}
+.sangue-escuro .se-criatura-acao{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--se-detalhe) 25%,transparent)}
+.sangue-escuro .se-criatura-acao>div:first-of-type{flex:1;min-width:160px}.sangue-escuro .se-criatura-acao strong,.sangue-escuro .se-criatura-acao small{display:block;overflow-wrap:anywhere}
+.sangue-escuro .se-criatura-acao p{white-space:pre-wrap;margin:4px 0;font-size:13px}.sangue-escuro .se-criatura-acao small{color:var(--se-texto-fraco);font-size:12px}
+.sangue-escuro .se-criatura-acao>img{width:38px;height:38px;object-fit:cover;border-radius:6px}
+.sangue-escuro .se-criatura-controles{display:flex;gap:5px;flex-wrap:wrap}.sangue-escuro .se-criatura-controles button{width:auto;padding:4px 10px;font-size:12px}
+@media(max-width:700px){.sangue-escuro .se-criatura-atributos{grid-template-columns:repeat(4,minmax(40px,1fr))}}
+
+/* Condição narrativa usa a mesma cápsula dos demais recursos, sem números ou bolinhas. */
+.sangue-escuro .se-recurso.se-saude-visual{align-self:start}
+.se-token-saude{padding:.4rem;background:var(--color-cool-5,#181818);color:var(--color-light-1,#eee);border-radius:.3rem;text-align:center}
+.sangue-escuro .se-saude-visual .se-saude-linha{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;gap:.35rem;width:100%;min-width:0;min-height:0;height:auto;padding:0;border:0;background:transparent;color:inherit;font:inherit;white-space:nowrap}
+.sangue-escuro .se-saude-linha > strong{min-width:0;font:inherit;font-weight:600;white-space:nowrap}
+.sangue-escuro .se-saude-pilula{padding:0 12px}
+.sangue-escuro .se-saude-pilula .se-saude-linha{justify-content:center}
+.sangue-escuro .se-saude-pilula .se-saude-linha > strong{font-family:var(--se-fonte-titulo);font-size:.95rem;font-weight:400;padding-right:0}

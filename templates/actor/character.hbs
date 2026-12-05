@@ -65,6 +65,9 @@
   {{!-- ============ RECURSOS ============ --}}
   <section class="se-recursos" aria-label="Recursos">
     {{#each recursos}}
+    {{#if saudeVisual}}
+    <div class="se-recurso se-saude-visual"><div class="se-recurso-pilula se-saude-pilula"><button type="button" class="se-saude-linha" data-action="menuRecurso" data-campo="pv" title="Ações de Pontos de Vida"><span class="se-recurso-nome">Condição Atual:</span> <strong>{{estado}}</strong></button></div></div>
+    {{else}}
     {{#if @root.alternativa}}
     <div class="se-recurso se-alt-recurso {{#if critico}}se-alt-critico{{/if}}">
       <button type="button" class="se-recurso-nome" data-action="menuRecurso" data-campo="{{campo}}" title="Ações de {{rotulo}}">{{rotulo}}</button>
@@ -100,6 +103,7 @@
         {{/each}}
       </div>
           </div>
+    {{/if}}
     {{/if}}
     {{/each}}
   </section>
@@ -142,7 +146,7 @@
 
   {{!-- ============ DIVISOR ============ --}}
   <div class="se-divisor" aria-hidden="true">
-    <span></span><i></i><span></span><i></i><span></span><i class="grande"></i><span></span><i></i><span></span><i></i><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
   </div>
 
   {{!-- ============ DERIVADOS ============ --}}
@@ -203,6 +207,9 @@
     </div>
     <div class="se-resumo">
       {{#each resumo}}
+      {{#if saudeVisual}}
+      <div class="se-resumo-chip se-saude-visual"><button type="button" class="se-saude-linha" data-action="menuRecurso" data-campo="pv" title="Ações de Pontos de Vida"><span>Condição Atual:</span> <strong>{{estado}}</strong></button></div>
+      {{else}}
       <div class="se-resumo-chip" title="{{rotulo}}">
         <button type="button" class="se-resumo-nome" data-action="menuRecurso" data-campo="{{campo}}" title="Ações de {{rotulo}}">{{rotulo}}</button>
         <div>
@@ -211,6 +218,7 @@
           <button type="button" class="se-icone" data-action="ajustar" data-campo="{{campo}}" data-delta="1" aria-label="Aumentar {{rotulo}}">+</button>
         </div>
       </div>
+      {{/if}}
       {{/each}}
     </div>
   </header>
@@ -222,7 +230,7 @@
     </button>
     {{/each}}
   </section>
-  <div class="se-divisor" aria-hidden="true"><span></span><i></i><span></span><i class="grande"></i><span></span><i></i><span></span></div>
+  <div class="se-divisor" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
   {{/unless}}
 

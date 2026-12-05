@@ -2,12 +2,15 @@ import {serialAtor,exigirDono,cartao} from './drs-runtime.mjs';
 const ID='sangue-escuro',f=(a,k,d=null)=>a.getFlag(ID,k)??d;
 const DV=()=>foundry.applications.api.DialogV2;
 async function form(title,content){return DV().prompt({window:{title},content,rejectClose:false,ok:{label:'Confirmar',callback:(e,b)=>new foundry.applications.ux.FormDataExtended(b.form).object}});}
-export async function encerrarDia(a){
+export async function encerrarDia(a,opcoes={}){
  exigirDono(a);return serialAtor(a,async()=>{
  const now=Number(game.time.worldTime),ultimo=f(a,'ultimoDia');
  if(ultimo!==null&&now<ultimo+86400)throw Error('O próximo período de 24 horas ainda não terminou.');
  const necessidade=a.system.condicoes.intoxicado?4:2;
- const d=await form('Sobrevivência · 24 horas',`<p>Confirme um período completo ainda não contabilizado. Registre recursos efetivamente consumidos; este controle não altera o inventário nem avança o relógio.</p><label>Porções de comida<input type="number" min="0" name="comida" value="2"></label><label>Água potável consumida (litros)<input type="number" min="0" step="0.5" name="agua" value="2"></label><label>Necessidade diária vigente (litros)<input type="number" min="${necessidade}" step="0.5" name="necessidade" value="${necessidade}"></label><p>Normal: 2 L. Intoxicação ou efeito de consumo dobrado: 4 L; dois efeitos de consumo dobrado não exigem 8 L. Necessidades diferentes usam a maior aplicável.</p><label><input type="checkbox" name="confirmado">Período de 24 horas completo e recursos confirmados.</label>`);
+ const registro=opcoes?.consumoRegistrado;
+ const inicial=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0?v:2;
+ const comidaInicial=inicial(registro?.comida),aguaInicial=inicial(registro?.agua);
+ const d=await form('Sobrevivência · 24 horas',`<p>Confirme um período completo ainda não contabilizado. Registre recursos efetivamente consumidos; este controle não altera o inventário nem avança o relógio.</p><label>Porções de comida<input type="number" min="0" name="comida" value="${comidaInicial}"></label><label>Água potável consumida (litros)<input type="number" min="0" step="0.5" name="agua" value="${aguaInicial}"></label><label>Necessidade diária vigente (litros)<input type="number" min="${necessidade}" step="0.5" name="necessidade" value="${necessidade}"></label><p>Normal: 2 L. Intoxicação ou efeito de consumo dobrado: 4 L; dois efeitos de consumo dobrado não exigem 8 L. Necessidades diferentes usam a maior aplicável.</p><label><input type="checkbox" name="confirmado">Período de 24 horas completo e recursos confirmados.</label>`);
  if(!d?.confirmado)return;
  const comida=Number(d.comida),agua=Number(d.agua),req=Number(d.necessidade);
  if(![comida,agua,req].every(Number.isFinite)||comida<0||agua<0||req<necessidade)throw Error('Consumo ou necessidade inválidos.');

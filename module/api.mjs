@@ -1,3 +1,5 @@
+import {apresentarPV, htmlPV} from './pv-visual.mjs';
+import {registrarRegistrosInternos} from './registros-internos.mjs';
 /**
  * API de extensões do Sangue Escuro (versão 1).
  *
@@ -9,7 +11,7 @@
  *     api.definirRegras("meu-cenario", { maxAtaquesPorTurno: 2 });
  *   });
  *
- * Veja API.md para a documentação completa.
+ * Veja DB_Informações e Relatórios.md para a documentação completa.
  */
 import { ATRIBUTOS, PERICIAS, GRUPOS_PERICIA, CONDICOES, TIPOS_DANO, EFEITOS_CRITICOS, CATEGORIAS_EQUIPAMENTO } from "./config.mjs";
 
@@ -52,7 +54,7 @@ export class SEApi {
   constructor() {
     this.versao = 1;
     this.revisao = "1.5";
-    this.capacidades = Object.freeze({ selecaoCompendios: true, exclusividadeCenarios: true, infeccaoZumbiConfiguravel: true, criacaoItensPersonalizada: true, drsConsolidado: "1.2-2026-11-13", penalidadesPorGrupo: true, danoComZeroPV: true, contextoDeReacao: true, controleDeAtaquePorModulo: true, delegacaoDeMorte: true, contextoDeSaude: true });
+    this.capacidades = Object.freeze({ selecaoCompendios: true, exclusividadeCenarios: true, infeccaoZumbiConfiguravel: true, criacaoItensPersonalizada: true, drsConsolidado: "1.2-2026-11-13", penalidadesPorGrupo: true, danoComZeroPV: true, contextoDeReacao: true, controleDeAtaquePorModulo: true, delegacaoDeMorte: true, contextoDeSaude: true, registrosInternosProtegidos: true, apresentacaoPV: true });
     this._cenarios = new Map([["base", { id: "base", nome: "Sangue Escuro (regras base)", descricao: "", modulo: null }]]);
     this._regras = {};
     this._paginas = [];
@@ -64,6 +66,9 @@ export class SEApi {
     this._condicoesVisiveis = {};
     this._congelado = false;
   }
+
+  apresentarPV(actor, options) { return apresentarPV(actor, options); }
+  htmlPV(actor, options) { return htmlPV(actor, options); }
 
   /* ------------------------------ utilitários ----------------------------- */
 
@@ -178,6 +183,8 @@ export class SEApi {
   }
 
   /** Funções chamadas por botões `data-action="extensao"`. Pode ser usado em qualquer momento. */
+  registrarRegistrosInternos(id, definicao) { return registrarRegistrosInternos(id, definicao); }
+
   registrarAcoes(id, acoes) {
     this._acoes.set(id, { ...(this._acoes.get(id) ?? {}), ...acoes });
   }

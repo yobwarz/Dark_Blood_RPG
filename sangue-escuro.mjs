@@ -1,3 +1,6 @@
+import { registrarPVVisual } from './module/pv-visual.mjs';
+import { instalarRegistrosInternos } from './module/registros-internos.mjs';
+import { registrarNomesCombate } from './module/nomes-combate.mjs';
 import { registrarImagensAtor } from "./module/imagens-ator.mjs";
 import { registrarIdentidadeVisual } from "./module/identidade-visual.mjs";
 import * as regrasDRS from "./module/drs-regras.mjs";
@@ -17,12 +20,15 @@ import { registrarGatilhos } from "./module/gatilhos.mjs";
 import { ImportarMenu, oferecerImportacao, importarConteudo } from "./module/importer.mjs";
 
 Hooks.once("init", () => {
+  registrarPVVisual();
   registrarIdentidadeVisual();
+  registrarNomesCombate();
+  instalarRegistrosInternos();
   registrarImagensAtor();
   console.log("Sangue Escuro | Inicializando o sistema");
   CONFIG.SE = SE;
 
-  // API de extensões: módulos de cenário se registram no gancho "sangueEscuro.api" (veja API.md).
+  // API de extensões: módulos de cenário se registram no gancho "sangueEscuro.api" (veja DB_Informações e Relatórios.md).
   const api = new SEApi();
   game.sangueEscuro = { importarConteudo, api, versaoApi: api.versao, drs:regrasDRS };
 

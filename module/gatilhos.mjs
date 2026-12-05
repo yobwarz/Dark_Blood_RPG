@@ -99,7 +99,7 @@ export function registrarGatilhos() {
           const item = ator.items.get(botao.dataset.item);
           if (item) await ator.rolarDano(item, { critico: botao.dataset.critico === "1" });
         } else if (acao === "danoCriatura") {
-          await ator.rolarDanoCriatura();
+          await ator.rolarDanoCriatura({golpeId:botao.dataset.golpe||null});
         } else if (acao === "panico") {
           botao.disabled = true;
           await ator.rolarPanico();
