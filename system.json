@@ -1,8 +1,8 @@
 {
   "id": "sangue-escuro",
   "title": "Sangue Escuro RPG",
-  "description": "Sistema Sangue Escuro RPG, DRS 1.2 consolidado de 13/11/2026, com API de extensões 1.5 e regras de sobrevivência.",
-  "version": "0.8.23",
+  "description": "Sistema Sangue Escuro RPG, DRS 1.2 consolidado de 13/11/2026, com API de extensões 1.9 e regras de sobrevivência.",
+  "version": "0.8.28",
   "compatibility": {
     "minimum": "13",
     "verified": "13"
@@ -23,7 +23,8 @@
     "styles/sangue-escuro.css",
     "styles/ficha-alternativa-1.css",
     "styles/extensoes-tema.css",
-    "styles/imagens-ator.css"
+    "styles/imagens-ator.css",
+    "styles/expansoes-tema.css"
   ],
   "languages": [
     {
@@ -64,5 +65,5 @@
   "changelog": "https://github.com/yobwarz/Dark_Blood_RPG/releases",
   "url": "https://github.com/yobwarz/Dark_Blood_RPG",
   "manifest": "https://raw.githubusercontent.com/yobwarz/Dark_Blood_RPG/main/system.json",
-  "download": "https://raw.githubusercontent.com/yobwarz/Dark_Blood_RPG/v0.8.23/dist/sangue-escuro.zip"
+  "download": "https://raw.githubusercontent.com/yobwarz/Dark_Blood_RPG/v0.8.28/dist/sangue-escuro.zip"
 }

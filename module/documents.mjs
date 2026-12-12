@@ -1,3 +1,5 @@
+import {publicarHabilidade} from './habilidades-chat.mjs';
+import {recarregarComReserva,municaoInfinita} from './municao.mjs';
 import { resolverPenalidades, gravidadeFerimento, custoBonus } from "./drs-regras.mjs";
 import { receberDano, iniciarTurnoDRS, serialAtor } from "./drs-runtime.mjs";
 import { imagemAutomatica } from "./icones.mjs";
@@ -262,6 +264,7 @@ export class SEActor extends Actor {
 
   /** Ataque de arma. */
   async rolarAtaque(item, event, { repetido = false, contextoAcao = "normal", contextoModulo = {} } = {}) {
+    if(this.getFlag("sangue-escuro","recargaPendente")?.arma===item?.id){ui.notifications.warn("Conclua a recarga pendente desta arma antes de atacar.");return null;}
     if (!this.podeAgir()) return ui.notifications.warn("Este personagem não pode atacar neste estado.");
     if (!["normal","oportunidade","preparado"].includes(contextoAcao)) throw Error("Contexto de ataque inválido.");
 
@@ -273,7 +276,7 @@ export class SEActor extends Actor {
     const bonus = this.system.pericias?.[pericia]?.bonus ?? 0;
 
     // Munição e travamento (DRS: disparos seguem as regras de munição e travamento).
-    const usaMunicao = sys.capacidade > 0;
+    const usaMunicao = sys.capacidade > 0 && !municaoInfinita(this,item);
     if (!repetido) {
       if (sys.travada) {
         ui.notifications.warn(`${item.name} está travada. Destravar exige 1 Ação.`);
@@ -481,19 +484,9 @@ export class SEActor extends Actor {
     if (mudancas.length) await this.updateEmbeddedDocuments("Item", mudancas);
   }
 
-  /** Usa uma habilidade de uso limitado. */
-  async usarHabilidade(item) {
-    const u = item.system.usos;
-    if (u.max > 0) {
-      if (u.value <= 0) return ui.notifications.warn(`${item.name} não tem usos restantes.`);
-      await item.update({ "system.usos.value": u.value - 1 });
-    }
-    ChatMessage.create({
-      speaker: ChatMessage.getSpeaker({ actor: this }),
-      content: `<div class="se-flavor"><h3>${item.name}</h3><p>${this.name} usa <strong>${item.name}</strong>${u.max > 0 ? ` (usos restantes: ${u.value - 1}/${u.max})` : ""}.</p>${item.system.descricao ? `<p class="se-nota">${item.system.descricao}</p>` : ""}</div>`
-    });
-    Hooks.callAll("sangueEscuro.habilidade", this, item);
-  }
+  /** Publica ou registra a habilidade usando os dados desta ficha. */
+  async mostrarHabilidade(item){return publicarHabilidade(this,item);}
+  async usarHabilidade(item){return publicarHabilidade(this,item,{usar:true});}
 
   /**
    * Desconta ações do turno quando há combate em andamento. Retorna true se descontou.
@@ -509,16 +502,10 @@ export class SEActor extends Actor {
     return true;
   }
 
-  /** Recarrega a arma (enche o carregador). */
+  /** Recarrega usando a reserva compatível da ficha. */
   async recarregar(item) {
-    if (Hooks.call("sangueEscuro.preRecarregar", this, item) === false) return null;
-    if (!(item.system.capacidade > 0)) return ui.notifications.info("Esta arma não usa munição.");
-    await item.update({ "system.municaoAtual": item.system.capacidade });
-    ChatMessage.create({
-      speaker: ChatMessage.getSpeaker({ actor: this }),
-      content: `<div class="se-flavor"><h3>Recarregar</h3><p>${this.name} recarrega ${item.name} (${item.system.capacidade}/${item.system.capacidade}).</p></div>`
-    });
-    Hooks.callAll("sangueEscuro.recarregar", this, item);
+    try { return await recarregarComReserva(this, item); }
+    catch (e) { ui.notifications.warn(e.message); return null; }
   }
 
   /** Destrava a arma (custa 1 Ação, sem consumir munição). */
@@ -674,8 +661,11 @@ export class SEItem extends Item {
   }
 
   /** Munição atual no carregador (vazio = cheio). */
+  get municaoInfinita() { return municaoInfinita(this.parent,this); }
+
   get carregador() {
     const s = this.system;
+    if(this.municaoInfinita)return s.capacidade??0;
     return s.municaoAtual ?? s.capacidade ?? 0;
   }
 

@@ -1,3 +1,6 @@
+import {registrarVinculos} from './module/vinculos.mjs';
+import {registrarTracos,organizarTracos} from './module/tracos.mjs';
+import {registrarConsumiveis,limparEsgotadosAoIniciar} from './module/consumiveis.mjs';
 import { registrarPVVisual } from './module/pv-visual.mjs';
 import { instalarRegistrosInternos } from './module/registros-internos.mjs';
 import { registrarNomesCombate } from './module/nomes-combate.mjs';
@@ -20,7 +23,10 @@ import { registrarGatilhos } from "./module/gatilhos.mjs";
 import { ImportarMenu, oferecerImportacao, importarConteudo } from "./module/importer.mjs";
 
 Hooks.once("init", () => {
+  registrarVinculos();
   registrarPVVisual();
+  registrarTracos();
+  registrarConsumiveis();
   registrarIdentidadeVisual();
   registrarNomesCombate();
   instalarRegistrosInternos();
@@ -95,6 +101,8 @@ Hooks.once("init", () => {
 
 Hooks.once("ready", async () => {
   aplicarTema();
+  try{await organizarTracos();}catch(e){console.error("Sangue Escuro | Traços",e);ui.notifications.warn("A organização dos traços ficou incompleta. Reabra como Mestre para retomar; as anotações foram preservadas.");}
+  limparEsgotadosAoIniciar();
   try { await migrarDRS(); } catch(e) { console.error("Sangue Escuro | Migração DRS",e); ui.notifications.error("A migração DRS não foi concluída. Os documentos existentes foram preservados; confira o console antes de jogar."); }
   verificarCenariosAoIniciar();
   await atualizarIconesAoIniciar();

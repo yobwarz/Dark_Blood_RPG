@@ -78,6 +78,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       descansoLongo: CharacterSheet.descansoLongo,
       descansoCurto: CharacterSheet.descansoCurto,
       habilidadeUsar: CharacterSheet.habilidadeUsar,
+      habilidadeMostrar: CharacterSheet.habilidadeMostrar,
       extensao: CharacterSheet.extensao
     }
   };
@@ -186,7 +187,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       efeito: i.system.efeitoCritico, bonusCritico: i.system.bonusCritico,
       pd: i.system.durabilidade.value, pdMax: i.system.durabilidade.max,
       fogo: i.system.categoria === "fogo", capacidade: i.system.capacidade, municao: i.system.municao,
-      usaMunicao: i.system.capacidade > 0, carregador: i.carregador, travada: i.system.travada,
+      usaMunicao: i.system.capacidade > 0, carregador: i.municaoInfinita?"∞":i.carregador, travada: i.system.travada,
       empunhada: i.system.equipada, espaco: i.espaco
     }));
     ctx.protecoes = porTipo("protecao").map((i) => ({
@@ -417,8 +418,13 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static async itemQtd(event, target) {
     const item = this.actor.items.get(target.closest("[data-item-id]").dataset.itemId);
-    if (!item) return;
-    const novo = Math.max(0, item.system.quantidade + Number(target.dataset.delta));
+    if (!item || this.isEditable===false || !this.actor.isOwner || item.type!=="equipamento") return;
+    const pendente=this.actor.flags?.["sangue-escuro"]?.recargaPendente;
+    if(pendente?.pilhas?.some(p=>p.id===item.id)||item.flags?.["sangue-escuro-saques-mercantes"]?.lock||item.flags?.["sangue-escuro-saques-mercantes"]?.record)return ui.notifications.warn("Conclua a operação ou use o módulo responsável antes de alterar este estoque.");
+    const delta=Number(target.dataset.delta);
+    if(![-1,1].includes(delta)||!Number.isSafeInteger(item.system.quantidade))return;
+    const novo=Math.max(0,item.system.quantidade+delta);
+    if(!Number.isSafeInteger(novo))return;
     await item.update({ "system.quantidade": novo });
   }
 
@@ -437,6 +443,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static descansoLongo() { return this.actor.descansoLongo(); }
   static descansoCurto() { return this.actor.descansoCurto(); }
 
+  static habilidadeMostrar(event,target){const row=target.closest("[data-item-id]");const item=this.actor.items.get(target.dataset.itemId??row?.dataset.itemId);return item&&this.actor.mostrarHabilidade(item);}
   static habilidadeUsar(event, target) {
     const item = this.actor.items.get(target.closest("[data-item-id]").dataset.itemId);
     return item && this.actor.usarHabilidade(item);
@@ -498,6 +505,7 @@ export class CriaturaSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       habilidadeCriar: CriaturaSheet.habilidadeCriar,
       habilidadeEditar: CriaturaSheet.habilidadeEditar,
       habilidadeUsar: CriaturaSheet.habilidadeUsar,
+      habilidadeMostrar: CriaturaSheet.habilidadeMostrar,
       habilidadeExcluir: CriaturaSheet.habilidadeExcluir,
       rolarAtributo: CharacterSheet.rolarAtributo,
       ajustar: CriaturaSheet.ajustar,
@@ -540,6 +548,7 @@ export class CriaturaSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static golpeDano(event,target) { if(this.actor.isOwner)return this.actor.rolarDanoCriatura({golpeId:target.dataset.golpe}); }
   static async habilidadeCriar() { if(!this.isEditable)return;const [item]=await this.actor.createEmbeddedDocuments('Item',[{name:'Nova habilidade',type:'habilidade'}]);return item.sheet.render(true); }
   static habilidadeEditar(event,target) { const item=this.actor.items.get(target.dataset.itemId);if(item?.type==='habilidade')return item.sheet.render(true); }
+  static habilidadeMostrar(event,target){const item=this.actor.items.get(target.dataset.itemId);return item&&this.actor.mostrarHabilidade(item);}
   static habilidadeUsar(event,target) { const item=this.actor.items.get(target.dataset.itemId);if(this.actor.isOwner&&item?.type==='habilidade')return this.actor.usarHabilidade(item); }
   static async habilidadeExcluir(event,target) { if(!this.isEditable)return;const item=this.actor.items.get(target.dataset.itemId);if(item?.type==='habilidade'&&await foundry.applications.api.DialogV2.confirm({window:{title:'Excluir habilidade'},content:'<p>Excluir esta habilidade da criatura?</p>'}))return this.actor.deleteEmbeddedDocuments('Item',[item.id]); }
   static atacar(event) { return this.actor.rolarGolpeCriatura(event); }
@@ -584,9 +593,12 @@ export class SEItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   async _prepareContext(options) {
     const ctx = await super._prepareContext(options);
     ctx.item = this.item;
+    ctx.mestre = game.user?.isGM===true;
+    ctx.municaoInfinita = this.item.municaoInfinita===true;
     ctx.system = this.item.system;
     ctx.tipo = this.item.type;
     ctx.itemPersonalizado = !!apiSE().criacaoItemDe?.(this.item);
+    ctx.manterEsgotado=this.item.flags?.["sangue-escuro"]?.manterEsgotado===true;
     ctx.rotuloTipo = { arma: "Arma", protecao: "Proteção", habilidade: "Habilidade", equipamento: "Equipamento" }[this.item.type] ?? "Item";
     ctx.rotuloTipo = apiSE().criacaoItemDe?.(this.item)?.nome ?? ctx.rotuloTipo;
     ctx.editable = this.isEditable;

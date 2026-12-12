@@ -54,11 +54,16 @@ export function limparPaleta(dados) {
   return Object.fromEntries(Object.entries(dados??{}).filter(([k,v])=>Object.hasOwn(TEMA_PADRAO,k)&&typeof v==='string'&&HEX.test(v)).map(([k,v])=>[k,v.toLowerCase()]));
 }
 export function temaDoMundo() { return {...TEMA_PADRAO,...limparPaleta(game.settings.get(SISTEMA,'tema'))}; }
+function preferenciasPessoais() { return game.user?.getFlag(SISTEMA,'temaPessoal') ?? {}; }
+function paletaPessoal() { return limparPaleta(preferenciasPessoais().paleta); }
+async function salvarPreferenciasPessoais(dados) {
+  await game.user.setFlag(SISTEMA,'temaPessoal',{...preferenciasPessoais(),...dados});
+}
 export function coresPessoaisAtivas() {
-  return game.settings.get(SISTEMA,'temaPessoalAtivo')!==false&&Object.keys(limparPaleta(game.settings.get(SISTEMA,'temaPessoal'))).length>0;
+  return preferenciasPessoais().ativo!==false&&Object.keys(paletaPessoal()).length>0;
 }
 export function temaAtual() {
-  return {...temaDoMundo(),...(coresPessoaisAtivas()?limparPaleta(game.settings.get(SISTEMA,'temaPessoal')):{})};
+  return {...temaDoMundo(),...(coresPessoaisAtivas()?paletaPessoal():{})};
 }
 let filaTema=Promise.resolve();
 function serializarTema(fn){const p=filaTema.catch(()=>{}).then(fn);filaTema=p;return p;}
@@ -82,7 +87,7 @@ class TemaConfig extends HandlebarsApplicationMixin(ApplicationV2) {
     window: { icon: "fa-solid fa-palette", resizable: false },
     position: { width: 500, height: "auto" },
     form: { handler: TemaConfig.salvar, closeOnSubmit: true },
-    actions: { restaurar: TemaConfig.restaurar, preset: TemaConfig.preset, limpar: TemaConfig.limpar }
+    actions: { restaurar: TemaConfig.restaurar, preset: TemaConfig.preset, limpar: TemaConfig.limpar, recuperarAntiga: TemaConfig.recuperarAntiga }
   };
 
   static PARTS = { corpo: { template: "systems/sangue-escuro/templates/config/tema.hbs" } };
@@ -90,13 +95,14 @@ class TemaConfig extends HandlebarsApplicationMixin(ApplicationV2) {
   get title() { return this.constructor.TITULO; }
 
   async _prepareContext() {
-    const guardado = game.settings.get(SISTEMA, this.constructor.CHAVE) ?? {};
+    const guardado = this.constructor.CHAVE === "tema" ? game.settings.get(SISTEMA,'tema') : paletaPessoal();
     const valores = this.constructor.CHAVE === "tema" ? temaDoMundo() : {...temaDoMundo(),...limparPaleta(guardado)};
     return {
       campos: Object.keys(TEMA_PADRAO).map((k) => ({ chave: k, rotulo: ROTULOS[k], valor: valores[k] })),
       presets: Object.keys(PRESETS),
       pessoal: this.constructor.CHAVE === "temaPessoal",
-      pessoalAtivo: coresPessoaisAtivas()
+      pessoalAtivo: coresPessoaisAtivas(),
+      paletaAntigaDisponivel: Object.keys(limparPaleta(game.settings.get(SISTEMA,'temaPessoal'))).length > 0
     };
   }
 
@@ -128,18 +134,21 @@ class TemaConfig extends HandlebarsApplicationMixin(ApplicationV2) {
     const chave=this.constructor.CHAVE,seguirMundo=dados.seguirMundo===true||dados.seguirMundo==='on';
     return serializarTema(async()=>{
       if(chave==='tema'&&!game.user.isGM)throw Error('Somente o Mestre pode alterar as cores do mundo.');
-      await game.settings.set(SISTEMA,chave,tema);
-      if(chave==='temaPessoal')await game.settings.set(SISTEMA,'temaPessoalAtivo',true);
-      else if(seguirMundo)await game.settings.set(SISTEMA,'temaPessoalAtivo',false);
+      if(chave==='temaPessoal')await salvarPreferenciasPessoais({paleta:tema,ativo:true});
+      else {
+        await game.settings.set(SISTEMA,chave,tema);
+        if(seguirMundo&&coresPessoaisAtivas())await salvarPreferenciasPessoais({ativo:false});
+      }
       aplicarTema();
-      if(chave==='tema'&&coresPessoaisAtivas())ui.notifications.info('Cores do mundo salvas. Suas cores pessoais continuam ativas neste navegador.');
+      if(chave==='tema'&&coresPessoaisAtivas())ui.notifications.info('Cores do mundo salvas. Suas cores pessoais continuam ativas para seu usuário neste mundo.');
     });
   }
 
   static restaurar() { this._preencher(TEMA_PADRAO); }
   static preset(event, alvo) { this._preencher(PRESETS[alvo.dataset.preset]); }
+  static recuperarAntiga() { this._preencher({...temaDoMundo(),...limparPaleta(game.settings.get(SISTEMA,'temaPessoal'))}); }
   static async limpar() {
-    await serializarTema(async()=>{await game.settings.set(SISTEMA,'temaPessoalAtivo',false);aplicarTema();});
+    await serializarTema(async()=>{await salvarPreferenciasPessoais({ativo:false});aplicarTema();});
     await this.close();
   }
 }
@@ -152,6 +161,7 @@ export class TemaPessoal extends TemaConfig {
 }
 
 export function registrarTema() {
+  // Somente para recuperação manual: a preferência client antiga não identifica seu mundo de origem.
   game.settings.register(SISTEMA,'temaPessoalAtivo',{
     scope:'client',config:false,type:Boolean,default:true,onChange:()=>aplicarTema()
   });
@@ -163,12 +173,13 @@ export function registrarTema() {
   });
   game.settings.registerMenu(SISTEMA, "temaMundo", {
     name: "Cores da ficha (todo o mundo)", label: "Editar cores do mundo",
-    hint: "Define as cores padrão das fichas para todos os jogadores, em hexadecimal.",
+    hint: "Define as cores padrão das fichas para todos os jogadores somente neste mundo, em hexadecimal.",
     icon: "fa-solid fa-palette", type: TemaMundo, restricted: true
   });
   game.settings.registerMenu(SISTEMA, "temaPessoal", {
     name: "Cores da ficha (pessoal)", label: "Editar minhas cores",
-    hint: "Sobrescreve as cores do mundo apenas para você.",
+    hint: "Sobrescreve as cores somente para seu usuário neste mundo. Outros mundos mantêm suas próprias cores.",
     icon: "fa-solid fa-droplet", type: TemaPessoal, restricted: false
   });
+  Hooks.on('updateUser',usuario=>{if(usuario.id===game.user?.id)aplicarTema();});
 }

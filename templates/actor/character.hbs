@@ -398,15 +398,15 @@
         <p class="se-dica">Proficiência custa 5 PE, Especialização mais 10 PE. Os PE não podem aumentar os PV máximos.</p>
       </section>
       <section class="se-painel">
-        <h3>Habilidades passivas
+        <h3>Habilidades e talentos
           <span class="se-novo"><button type="button" class="se-botao pequeno" data-action="itemCriar" data-tipo="habilidade">Nova habilidade</button></span>
         </h3>
         {{#each habilidades}}
         <div class="se-linha-item" data-item-id="{{id}}" draggable="true">
           <img src="{{img}}" alt="">
-          <div class="se-item-info"><strong>{{nome}}</strong><small>{{custo}} PE{{#if prereq}} · {{prereq}}{{/if}}{{#if temUsos}} · Usos {{usos}}/{{usosMax}}{{#if recarga}} ({{recarga}}){{/if}}{{/if}}</small></div>
+          <div class="se-item-info"><button type="button" class="se-habilidade-nome" data-action="habilidadeMostrar" title="Mostrar habilidade no chat">{{nome}}</button><small>{{custo}} PE{{#if prereq}} · {{prereq}}{{/if}}{{#if temUsos}} · Usos {{usos}}/{{usosMax}}{{#if recarga}} ({{recarga}}){{/if}}{{/if}}</small></div>
           <div class="se-item-acoes">
-            {{#if temUsos}}<button type="button" class="se-botao" data-action="habilidadeUsar" title="Usar a habilidade (gasta 1 uso)">Usar</button>{{/if}}
+            <button type="button" class="se-botao" data-action="habilidadeUsar" title="Registrar uso no chat; usos limitados são descontados">Registrar uso</button>
             <button type="button" class="se-icone" data-action="itemEditar" aria-label="Abrir">✎</button>
             <button type="button" class="se-icone" data-action="itemApagar" aria-label="Remover">✕</button>
           </div>

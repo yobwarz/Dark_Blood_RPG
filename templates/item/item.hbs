@@ -39,6 +39,8 @@
           <label>Munição<input type="text" name="system.municao" value="{{system.municao}}"></label>
           <label>Capacidade<input type="number" name="system.capacidade" value="{{system.capacidade}}" min="0"></label>
         </div>
+        {{#if mestre}}<label class="se-check"><input type="checkbox" name="flags.sangue-escuro.municaoInfinita" {{checked item.flags.sangue-escuro.municaoInfinita}}> Propriedade adicional: munição infinita</label>{{/if}}
+        {{#if municaoInfinita}}<p class="se-nota">Munição infinita ativa. As propriedades do cenário prevalecem sobre a reserva; ações e demais requisitos permanecem.</p>{{/if}}
         <div class="se-duas">
           <label>Munição atual (vazio = cheio)<input type="number" name="system.municaoAtual" value="{{system.municaoAtual}}" min="0"></label>
           <label class="se-check"><input type="checkbox" name="system.travada" {{checked system.travada}}> Arma travada</label>
@@ -77,6 +79,10 @@
 
       {{#if (eq tipo "equipamento")}}
         <label>Categoria<select name="system.categoria">{{selectOptions opCategoriaEquip selected=system.categoria}}</select></label>
+        {{#if (eq system.categoria "municao")}}
+        <label>Tipo de munição (igual ao da arma)<input type="text" name="system.municao" value="{{system.municao}}" placeholder="Ex.: 9mm"></label>
+        <p class="se-nota">Cada unidade da quantidade representa um disparo disponível para recarga.</p>
+        {{/if}}
         <div class="se-duas">
           <label>Quantidade<input type="number" name="system.quantidade" value="{{system.quantidade}}" min="0"></label>
           <label>Usos<input type="number" name="system.usos" value="{{system.usos}}" min="0"></label>
@@ -85,6 +91,7 @@
           <label>Unidades por compartimento (0 = padrão da categoria)<input type="number" name="system.porCompartimento" value="{{system.porCompartimento}}" min="0"></label>
           <label>Compartimentos fixos (0 = calcular)<input type="number" name="system.compartimentosFixos" value="{{system.compartimentosFixos}}" min="0"></label>
         </div>
+          <label class="se-check"><input type="checkbox" name="flags.sangue-escuro.manterEsgotado" {{checked manterEsgotado}}> Manter o equipamento após esgotar a quantidade</label>
       {{/if}}
 
       {{/unless}}

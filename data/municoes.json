@@ -1,0 +1,200 @@
+[
+  {
+    "name": "Munição .308",
+    "type": "equipamento",
+    "img": "systems/sangue-escuro/assets/municoes/lorc/bullets.png",
+    "pasta": "Munições",
+    "system": {
+      "categoria": "municao",
+      "municao": ".308",
+      "quantidade": 1,
+      "descricao": "<p><strong>Munição .308</strong></p><p>Cada unidade representa um disparo. A recarga consome somente a quantidade carregada.</p>"
+    },
+    "flags": {
+      "sangue-escuro": {
+        "municaoId": "0",
+        "tipoMunicao": ".308"
+      }
+    }
+  },
+  {
+    "name": "Munição .357",
+    "type": "equipamento",
+    "img": "systems/sangue-escuro/assets/municoes/lorc/bullets.png",
+    "pasta": "Munições",
+    "system": {
+      "categoria": "municao",
+      "municao": ".357",
+      "quantidade": 1,
+      "descricao": "<p><strong>Munição .357</strong></p><p>Cada unidade representa um disparo. A recarga consome somente a quantidade carregada.</p>"
+    },
+    "flags": {
+      "sangue-escuro": {
+        "municaoId": "1",
+        "tipoMunicao": ".357"
+      }
+    }
+  },
+  {
+    "name": "Munição .38",
+    "type": "equipamento",
+    "img": "systems/sangue-escuro/assets/municoes/lorc/bullets.png",
+    "pasta": "Munições",
+    "system": {
+      "categoria": "municao",
+      "municao": ".38",
+      "quantidade": 1,
+      "descricao": "<p><strong>Munição .38</strong></p><p>Cada unidade representa um disparo. A recarga consome somente a quantidade carregada.</p>"
+    },
+    "flags": {
+      "sangue-escuro": {
+        "municaoId": "2",
+        "tipoMunicao": ".38"
+      }
+    }
+  },
+  {
+    "name": "Munição Magnum .44",
+    "type": "equipamento",
+    "img": "systems/sangue-escuro/assets/municoes/lorc/bullets.png",
+    "pasta": "Munições",
+    "system": {
+      "categoria": "municao",
+      "municao": ".44 Magnum",
+      "quantidade": 1,
+      "descricao": "<p><strong>Munição Magnum .44</strong></p><p>Cada unidade representa um disparo. A recarga consome somente a quantidade carregada.</p>"
+    },
+    "flags": {
+      "sangue-escuro": {
+        "municaoId": "3",
+        "tipoMunicao": ".44 Magnum"
+      }
+    }
+  },
+  {
+    "name": "Munição .50 AE",
+    "type": "equipamento",
+    "img": "systems/sangue-escuro/assets/municoes/lorc/bullets.png",
+    "pasta": "Munições",
+    "system": {
+      "categoria": "municao",
+      "municao": ".50 AE",
+      "quantidade": 1,
+      "descricao": "<p><strong>Munição .50 AE</strong></p><p>Cada unidade representa um disparo. A recarga consome somente a quantidade carregada.</p>"
+    },
+    "flags": {
+      "sangue-escuro": {
+        "municaoId": "4",
+        "tipoMunicao": ".50 AE"
+      }
+    }
+  },
+  {
+    "name": "Munição 5,56 mm",
+    "type": "equipamento",
+    "img": "systems/sangue-escuro/assets/municoes/lorc/bullets.png",
+    "pasta": "Munições",
+    "system": {
+      "categoria": "municao",
+      "municao": "5,56 mm",
+      "quantidade": 1,
+      "descricao": "<p><strong>Munição 5,56 mm</strong></p><p>Cada unidade representa um disparo. A recarga consome somente a quantidade carregada.</p>"
+    },
+    "flags": {
+      "sangue-escuro": {
+        "municaoId": "5",
+        "tipoMunicao": "5,56 mm"
+      }
+    }
+  },
+  {
+    "name": "Munição 7,62 mm",
+    "type": "equipamento",
+    "img": "systems/sangue-escuro/assets/municoes/lorc/bullets.png",
+    "pasta": "Munições",
+    "system": {
+      "categoria": "municao",
+      "municao": "7,62 mm",
+      "quantidade": 1,
+      "descricao": "<p><strong>Munição 7,62 mm</strong></p><p>Cada unidade representa um disparo. A recarga consome somente a quantidade carregada.</p>"
+    },
+    "flags": {
+      "sangue-escuro": {
+        "municaoId": "6",
+        "tipoMunicao": "7,62 mm"
+      }
+    }
+  },
+  {
+    "name": "Munição 9mm",
+    "type": "equipamento",
+    "img": "systems/sangue-escuro/assets/municoes/lorc/bullets.png",
+    "pasta": "Munições",
+    "system": {
+      "categoria": "municao",
+      "municao": "9mm",
+      "quantidade": 1,
+      "descricao": "<p><strong>Munição 9mm</strong></p><p>Cada unidade representa um disparo. A recarga consome somente a quantidade carregada.</p>"
+    },
+    "flags": {
+      "sangue-escuro": {
+        "municaoId": "7",
+        "tipoMunicao": "9mm"
+      }
+    }
+  },
+  {
+    "name": "Cartuchos calibre 12",
+    "type": "equipamento",
+    "img": "systems/sangue-escuro/assets/municoes/delapouite/shotgun-rounds.png",
+    "pasta": "Munições",
+    "system": {
+      "categoria": "municao",
+      "municao": "Calibre 12",
+      "quantidade": 1,
+      "descricao": "<p><strong>Cartuchos calibre 12</strong></p><p>Cada unidade representa um disparo. A recarga consome somente a quantidade carregada.</p>"
+    },
+    "flags": {
+      "sangue-escuro": {
+        "municaoId": "8",
+        "tipoMunicao": "Calibre 12"
+      }
+    }
+  },
+  {
+    "name": "Munição Cartucho elétrico",
+    "type": "equipamento",
+    "img": "systems/sangue-escuro/assets/municoes/lorc/lightning-arc.png",
+    "pasta": "Munições",
+    "system": {
+      "categoria": "municao",
+      "municao": "Cartucho elétrico",
+      "quantidade": 1,
+      "descricao": "<p><strong>Munição Cartucho elétrico</strong></p><p>Cada unidade representa um disparo. A recarga consome somente a quantidade carregada.</p>"
+    },
+    "flags": {
+      "sangue-escuro": {
+        "municaoId": "9",
+        "tipoMunicao": "Cartucho elétrico"
+      }
+    }
+  },
+  {
+    "name": "Munição Pregos industriais",
+    "type": "equipamento",
+    "img": "systems/sangue-escuro/assets/municoes/lorc/nails.png",
+    "pasta": "Munições",
+    "system": {
+      "categoria": "municao",
+      "municao": "Pregos industriais",
+      "quantidade": 1,
+      "descricao": "<p><strong>Munição Pregos industriais</strong></p><p>Cada unidade representa um disparo. A recarga consome somente a quantidade carregada.</p>"
+    },
+    "flags": {
+      "sangue-escuro": {
+        "municaoId": "10",
+        "tipoMunicao": "Pregos industriais"
+      }
+    }
+  }
+]

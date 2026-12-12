@@ -1,3 +1,7 @@
+import {abrirVinculos,revisarVinculo,aplicarVinculo,retomarVinculo,registrarAdaptadorVinculo} from './vinculos.mjs';
+import {limparConsumiveis} from './consumiveis.mjs';
+import {publicarHabilidade} from './habilidades-chat.mjs';
+import {selecionarArea,criarArea} from './areas.mjs';
 import {apresentarPV, htmlPV} from './pv-visual.mjs';
 import {registrarRegistrosInternos} from './registros-internos.mjs';
 /**
@@ -11,7 +15,7 @@ import {registrarRegistrosInternos} from './registros-internos.mjs';
  *     api.definirRegras("meu-cenario", { maxAtaquesPorTurno: 2 });
  *   });
  *
- * Veja DB_Informações e Relatórios.md para a documentação completa.
+ * Consulte a documentação pública da API no repositório de downloads do projeto.
  */
 import { ATRIBUTOS, PERICIAS, GRUPOS_PERICIA, CONDICOES, TIPOS_DANO, EFEITOS_CRITICOS, CATEGORIAS_EQUIPAMENTO } from "./config.mjs";
 
@@ -51,10 +55,17 @@ export function distribuirColunas(grupos, colunas = 3) {
 }
 
 export class SEApi {
+  abrirVinculos(opcoes={}){return abrirVinculos(opcoes);}
+  revisarVinculo(tokenUuid){return revisarVinculo(tokenUuid);}
+  aplicarVinculo(dados){return aplicarVinculo(dados);}
+  retomarVinculo(id){return retomarVinculo(id);}
+  registrarAdaptadorVinculo(id,adaptador){return registrarAdaptadorVinculo(id,adaptador);}
+  limparConsumiveis(ator){return limparConsumiveis(ator);}
+  publicarHabilidade(ator,item,opcoes={}){return publicarHabilidade(ator,item,opcoes);}
   constructor() {
     this.versao = 1;
-    this.revisao = "1.5";
-    this.capacidades = Object.freeze({ selecaoCompendios: true, exclusividadeCenarios: true, infeccaoZumbiConfiguravel: true, criacaoItensPersonalizada: true, drsConsolidado: "1.2-2026-11-13", penalidadesPorGrupo: true, danoComZeroPV: true, contextoDeReacao: true, controleDeAtaquePorModulo: true, delegacaoDeMorte: true, contextoDeSaude: true, registrosInternosProtegidos: true, apresentacaoPV: true });
+    this.revisao = "1.9";
+    this.capacidades = Object.freeze({ selecaoCompendios: true, exclusividadeCenarios: true, infeccaoZumbiConfiguravel: true, criacaoItensPersonalizada: true, drsConsolidado: "1.2-2026-11-13", penalidadesPorGrupo: true, danoComZeroPV: true, contextoDeReacao: true, controleDeAtaquePorModulo: true, delegacaoDeMorte: true, contextoDeSaude: true, registrosInternosProtegidos: true, apresentacaoPV: true, selecaoArea: true, recargaComReserva: true, municaoInfinita: true, tracosClicaveis: true, consumiveisEsgotados: true, vinculosPersonagens: true });
     this._cenarios = new Map([["base", { id: "base", nome: "Sangue Escuro (regras base)", descricao: "", modulo: null }]]);
     this._regras = {};
     this._paginas = [];
@@ -69,6 +80,8 @@ export class SEApi {
 
   apresentarPV(actor, options) { return apresentarPV(actor, options); }
   htmlPV(actor, options) { return htmlPV(actor, options); }
+  selecionarArea(options) { return selecionarArea(options); }
+  criarArea(selecao,operacao) { return criarArea(selecao,operacao); }
 
   /* ------------------------------ utilitários ----------------------------- */
 

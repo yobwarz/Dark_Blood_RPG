@@ -1,8 +1,10 @@
+import {prepararTracos} from './tracos.mjs';
 import { organizarEntrada, organizarPack } from "./compendios.mjs";
 import { imagemAutomatica } from "./icones.mjs";
 /** Importação selecionável, validada antes da gravação e sem duplicação em execuções repetidas. */
 const SISTEMA = 'sangue-escuro';
 const PACKS = {
+  municoes: {name:'sangue-escuro-municoes',label:'Sangue Escuro: Munições',type:'Item'},
   perfis: { name: 'sangue-escuro-perfis', label: 'Sangue Escuro: Profissões e perfis', type: 'JournalEntry' },
   regras: { name: 'sangue-escuro-regras', label: 'Sangue Escuro: Regras (DRS)', type: 'JournalEntry' },
   habilidades: { name: 'sangue-escuro-habilidades', label: 'Sangue Escuro: Habilidades Passivas', type: 'Item' },
@@ -35,6 +37,7 @@ function regrasDocumento(nome, capitulos) {
 async function carregar(entry, cache) {
   if(entry.ext) { const data=await lerJson(entry.ext[entry.tipo]);return entry.tipo==='regras'?regrasDocumento(entry.ext.rotulo,data):data; }
   if(entry.tipo==='regras')return regrasDocumento('DRS consolidado 1.2 — 13-11-2026',await lerJson(`systems/${SISTEMA}/data/regras.json`));
+  if(entry.tipo==='municoes')return lerJson(`systems/${SISTEMA}/data/municoes.json`);
   if(entry.tipo==='perfis')return lerJson(`systems/${SISTEMA}/data/perfis.json`);
   const data=await (cache.itens??=lerJson(`systems/${SISTEMA}/data/itens.json`));
   return entry.tipo==='habilidades'?data.habilidades:[...data.armas,...data.protecoes,...data.equipamentos];
@@ -44,7 +47,7 @@ export function prepararDados(lista, entry) {
   if(!Array.isArray(lista))throw Error(`${entry.def.label}: o JSON precisa ser uma lista.`);
   const ocorrencias=new Map();
   return lista.map((source,i)=>{
-    const doc=foundry.utils.deepClone(source);
+    const doc=prepararTracos(foundry.utils.deepClone(source));
     if(entry.def.type==='Item') {const img=imagemAutomatica(doc);if(img)doc.img=img;}
     if(entry.def.type==='Actor') for(const item of doc.items??[]) {const img=imagemAutomatica(item);if(img)item.img=img;}
     if(!doc.name||typeof doc.name!=='string')throw Error(`${entry.def.label}: registro ${i+1} sem nome.`);

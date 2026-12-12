@@ -198,6 +198,7 @@ export class EquipamentoData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       categoria: str("diverso", { choices: Object.keys(CATEGORIAS_EQUIPAMENTO), blank: false }),
+      municao: str(""),
       quantidade: int(1, { min: 0 }),
       porCompartimento: int(0, { min: 0 }),     // 0 = usar valor padrão da categoria
       compartimentosFixos: int(0, { min: 0 }),  // use quando o item tiver espaço próprio (ex.: mochila média)
