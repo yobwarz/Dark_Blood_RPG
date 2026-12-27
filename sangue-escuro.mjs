@@ -1,3 +1,4 @@
+import {registrarInteracoes,iniciarInteracoes} from './module/interacoes.mjs';
 import {registrarVinculos} from './module/vinculos.mjs';
 import {registrarTracos,organizarTracos} from './module/tracos.mjs';
 import {registrarConsumiveis,limparEsgotadosAoIniciar} from './module/consumiveis.mjs';
@@ -24,6 +25,7 @@ import { ImportarMenu, oferecerImportacao, importarConteudo } from "./module/imp
 
 Hooks.once("init", () => {
   registrarVinculos();
+  registrarInteracoes();
   registrarPVVisual();
   registrarTracos();
   registrarConsumiveis();
@@ -101,6 +103,7 @@ Hooks.once("init", () => {
 
 Hooks.once("ready", async () => {
   aplicarTema();
+  try{await iniciarInteracoes();}catch(e){console.error("Sangue Escuro | Interações",e);ui.notifications.warn("O controle opcional de portas não iniciou. Confira o console; os demais recursos continuam disponíveis.");}
   try{await organizarTracos();}catch(e){console.error("Sangue Escuro | Traços",e);ui.notifications.warn("A organização dos traços ficou incompleta. Reabra como Mestre para retomar; as anotações foram preservadas.");}
   limparEsgotadosAoIniciar();
   try { await migrarDRS(); } catch(e) { console.error("Sangue Escuro | Migração DRS",e); ui.notifications.error("A migração DRS não foi concluída. Os documentos existentes foram preservados; confira o console antes de jogar."); }

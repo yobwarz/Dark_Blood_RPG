@@ -1,3 +1,5 @@
+import {medirDistancia,avaliarAlcance} from './alcance.mjs';
+import {interacoesAtivas,avaliarAlcanceSaques} from './interacoes.mjs';
 import {abrirVinculos,revisarVinculo,aplicarVinculo,retomarVinculo,registrarAdaptadorVinculo} from './vinculos.mjs';
 import {limparConsumiveis} from './consumiveis.mjs';
 import {publicarHabilidade} from './habilidades-chat.mjs';
@@ -55,6 +57,10 @@ export function distribuirColunas(grupos, colunas = 3) {
 }
 
 export class SEApi {
+  medirDistancia(origem,destino,opcoes={}){return medirDistancia(origem,destino,opcoes);}
+  avaliarAlcance(origem,destino,opcoes={}){return avaliarAlcance(origem,destino,opcoes);}
+  interacoesAtivas(tipo=null){return interacoesAtivas(tipo);}
+  avaliarAlcanceSaques(origem,destino,alcance,opcoes={}){return avaliarAlcanceSaques(origem,destino,alcance,opcoes);}
   abrirVinculos(opcoes={}){return abrirVinculos(opcoes);}
   revisarVinculo(tokenUuid){return revisarVinculo(tokenUuid);}
   aplicarVinculo(dados){return aplicarVinculo(dados);}
@@ -64,8 +70,8 @@ export class SEApi {
   publicarHabilidade(ator,item,opcoes={}){return publicarHabilidade(ator,item,opcoes);}
   constructor() {
     this.versao = 1;
-    this.revisao = "1.9";
-    this.capacidades = Object.freeze({ selecaoCompendios: true, exclusividadeCenarios: true, infeccaoZumbiConfiguravel: true, criacaoItensPersonalizada: true, drsConsolidado: "1.2-2026-11-13", penalidadesPorGrupo: true, danoComZeroPV: true, contextoDeReacao: true, controleDeAtaquePorModulo: true, delegacaoDeMorte: true, contextoDeSaude: true, registrosInternosProtegidos: true, apresentacaoPV: true, selecaoArea: true, recargaComReserva: true, municaoInfinita: true, tracosClicaveis: true, consumiveisEsgotados: true, vinculosPersonagens: true });
+    this.revisao = "1.10";
+    this.capacidades = Object.freeze({ selecaoCompendios: true, exclusividadeCenarios: true, infeccaoZumbiConfiguravel: true, criacaoItensPersonalizada: true, drsConsolidado: "1.2-2026-11-13", penalidadesPorGrupo: true, danoComZeroPV: true, contextoDeReacao: true, controleDeAtaquePorModulo: true, delegacaoDeMorte: true, contextoDeSaude: true, registrosInternosProtegidos: true, apresentacaoPV: true, selecaoArea: true, recargaComReserva: true, municaoInfinita: true, tracosClicaveis: true, consumiveisEsgotados: true, vinculosPersonagens: true, alcanceInteracoes: true });
     this._cenarios = new Map([["base", { id: "base", nome: "Sangue Escuro (regras base)", descricao: "", modulo: null }]]);
     this._regras = {};
     this._paginas = [];
